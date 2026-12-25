@@ -1365,28 +1365,34 @@ button:hover{filter:brightness(1.08)}
 <div class="app">
 <header>
  <div class="brand"><div class="brand-mark">RG</div><div><h1>RENAI GVTL</h1><div class="sub">EXECUTIVE IDENTITY STUDIO</div></div></div>
- <div class="status">V10.4 EDITABLE STUDIO · PVC 85.60 × 53.98 MM</div>
+ <div class="status">V10.6 PRIVACY-FIRST STUDIO · PVC 85.60 × 53.98 MM</div>
 </header>
 <div class="layout">
 <aside class="panel">
+ <h2>Company identity</h2>
+ <div class="field"><label>Nama perusahaan / organisasi</label><input id="companyNameInput" type="text" value="" placeholder="Masukkan nama perusahaan"></div>
+ <div class="field"><label>Tagline / deskripsi perusahaan</label><input id="companyTaglineInput" type="text" value="" placeholder="Masukkan tagline atau deskripsi"></div>
+ <div class="field"><label>Footer / bidang perusahaan</label><input id="companyFooterInput" type="text" value="" placeholder="Contoh: TECHNOLOGY · RESEARCH · DEVELOPMENT"></div>
+ <div class="field"><label>Nama seri kartu</label><input id="companySeriesInput" type="text" value="" placeholder="Contoh: EXECUTIVE SERIES"></div>
+ <div class="field"><label>Catatan pengembalian kartu</label><input id="returnNoteInput" type="text" value="" placeholder="Masukkan catatan perusahaan"></div>
  <h2>Identity data</h2>
- <div class="field"><label>Nama lengkap</label><input id="nameInput" type="text" value="Reno Aurora Redian Narendra Wijaya Putra Silvana"></div>
+ <div class="field"><label>Nama lengkap</label><input id="nameInput" type="text" value=""></div>
  <div class="field"><label>Nickname / nama panggilan (opsional)</label><input id="nicknameInput" type="text" value="" placeholder="Contoh: Reno"></div>
- <div class="field"><label>Jabatan</label><input id="roleInput" type="text" value="Founder & Chief Executive Officer"></div>
- <div class="field"><label>Nomor ID</label><input id="idInput" type="text" value="RENAI-CEO-001"></div>
- <div class="field"><label>Telepon pribadi</label><input id="personalPhone" type="text" value="0895 0328 3091"></div>
- <div class="field"><label>Email pribadi</label><input id="personalEmail" type="email" value="narendrawijayaputra567" placeholder="Lengkapi alamat email"></div>
- <div class="field"><label>Telepon perusahaan</label><input id="companyPhone" type="text" value="0813 8586 9321"></div>
- <div class="field"><label>Email perusahaan</label><input id="companyEmail" type="email" value="renai.gvtl@gmail.com"></div>
- <div class="field"><label>Alamat perusahaan</label><textarea id="addressInput">Blok Langgeng, RT 16 RW 6, Desa Wanahayu, Kecamatan Maja, Kabupaten Majalengka, Provinsi Jawa Barat, Indonesia.</textarea></div>
- <div class="field"><label>Status perusahaan</label><input id="statusInput" type="text" value="Foundation Stage"></div>
- <div class="field"><label>Tanggal lahir</label><input id="birthDateInput" type="text" value="28 Mei 2009"></div>
- <div class="field"><label>Berlaku mulai</label><input id="startDate" type="text" value="28 Oktober 2026"></div>
- <div class="field"><label>Berlaku sampai</label><input id="endDate" type="text" value="1 Januari 2035"></div>
+ <div class="field"><label>Jabatan</label><input id="roleInput" type="text" value=""></div>
+ <div class="field"><label>Nomor ID</label><input id="idInput" type="text" value=""></div>
+ <div class="field"><label>Telepon pribadi</label><input id="personalPhone" type="text" value=""></div>
+ <div class="field"><label>Email pribadi</label><input id="personalEmail" type="email" value="" placeholder="Lengkapi alamat email"></div>
+ <div class="field"><label>Telepon perusahaan</label><input id="companyPhone" type="text" value=""></div>
+ <div class="field"><label>Email perusahaan</label><input id="companyEmail" type="email" value=""></div>
+ <div class="field"><label>Alamat perusahaan</label><textarea id="addressInput"></textarea></div>
+ <div class="field"><label>Status perusahaan</label><input id="statusInput" type="text" value=""></div>
+ <div class="field"><label>Tanggal lahir</label><input id="birthDateInput" type="text" value=""></div>
+ <div class="field"><label>Berlaku mulai</label><input id="startDate" type="text" value=""></div>
+ <div class="field"><label>Berlaku sampai</label><input id="endDate" type="text" value=""></div>
  <div class="field"><label>URL Company Profile untuk QR</label><input id="urlInput" type="url" value="" placeholder="https://domain-perusahaan.com/profile"></div>
 
- <div class="field"><label>Nama besar di ujung kartu</label><input id="sideNameInput" type="text" value="RENO" maxlength="24"></div>
- <div class="field"><label>Teks tanda tangan (jika tidak memakai gambar)</label><input id="signatureTextInput" type="text" value="Reno" maxlength="32"></div>
+ <div class="field"><label>Nama besar di ujung kartu</label><input id="sideNameInput" type="text" value="" maxlength="24"></div>
+ <div class="field"><label>Teks tanda tangan (jika tidak memakai gambar)</label><input id="signatureTextInput" type="text" value="" maxlength="32"></div>
  <div class="field"><label>Jabatan / struktur organisasi</label><select id="rolePreset">
 <option value="custom">Custom / tulis jabatan sendiri</option>
 <optgroup label="Board & Executive Leadership">
@@ -1429,6 +1435,10 @@ button:hover{filter:brightness(1.08)}
    <label class="upload emblem-upload-control">＋ Upload emblem belakang<input id="backEmblemUpload" type="file" accept="image/*"></label>
    <button id="clearBackEmblem" class="secondary" type="button">HAPUS EMBLEM BELAKANG</button>
   </div>
+ <div class="actions privacy-actions">
+  <button id="clearDeviceData" class="danger" type="button">HAPUS SEMUA DATA DI PERANGKAT</button>
+ </div>
+ <p class="hint privacy-note">Data identitas, foto, tanda tangan, logo, dan background yang kamu unggah disimpan secara lokal pada perangkat ini. Gunakan tombol hapus untuk mengosongkan seluruh data aplikasi di perangkat.</p>
  <div class="actions">
   <button id="printBtn" type="button">CETAK / SIMPAN PDF</button>
   <button id="refreshQR" type="button" hidden aria-hidden="true">QR AUTO UPDATE</button>
@@ -1444,29 +1454,29 @@ button:hover{filter:brightness(1.08)}
   <section class="card" id="frontCard">
    <div class="card-head">
     <div id="logoFallback" class="logo-fallback">RG</div><img id="logoImage" class="logo hidden" alt="Logo perusahaan">
-    <div class="company"><strong>PT RENAI GVTL INDONESIA</strong><span>GLOBAL VIRTUAL TECHNOLOGY LAB</span><small class="company-line">TECHNOLOGY · RESEARCH · DEVELOPMENT</small></div>
-    <div class="seal-wrap"><div id="sealFallback" class="seal">RG<br><small>EXECUTIVE</small></div><img id="sealImage" class="seal-img hidden" alt="Emblem perusahaan"><div class="card-code" id="frontId">RENAI-CEO-001</div></div>
+    <div class="company"><strong id="frontCompanyName"></strong><span id="frontCompanyTagline"></span><small class="company-line" id="frontCompanyFooter"></small></div>
+    <div class="seal-wrap"><div id="sealFallback" class="seal">RG<br><small>EXECUTIVE</small></div><img id="sealImage" class="seal-img hidden" alt="Emblem perusahaan"><div class="card-code" id="frontId"></div></div>
    </div>
    <div class="front-body">
     <div class="portrait-wrap"><div id="photoEmpty" class="photo-empty">UPLOAD<br>PORTRAIT</div><img id="portrait" class="portrait hidden" alt="Foto pemegang kartu"></div>
     <div class="identity">
      <div class="eyebrow">Executive identity</div>
-     <h3 class="person" id="frontName">Reno Aurora Redian Narendra Wijaya Putra Silvana</h3>
+     <h3 class="person" id="frontName"></h3>
      <div class="nickname" id="frontNickname"></div>
-     <div class="role" id="frontRole">Founder & Chief Executive Officer</div>
+     <div class="role" id="frontRole"></div>
      <div class="rule"></div>
      <div class="meta front-meta">
-      <span><b>TELEPON PRIBADI</b><span id="frontPhone">0895 0328 3091</span></span>
-      <span class="birth-meta"><b>TANGGAL LAHIR</b><span id="frontBirthDate">28 Mei 2009</span></span>
-      <span><b>STATUS</b><span id="frontStatus">FOUNDATION STAGE</span></span>
+      <span><b>TELEPON PRIBADI</b><span id="frontPhone"></span></span>
+      <span class="birth-meta"><b>TANGGAL LAHIR</b><span id="frontBirthDate"></span></span>
+      <span><b>STATUS</b><span id="frontStatus"></span></span>
      </div>
-     <div class="front-signature"><div><span class="signature-label">TYPED SIGNATURE</span><img id="signatureImage" class="signature-img hidden" alt="Tanda tangan pemegang kartu"><span id="signaturePlaceholder" class="signature-placeholder">Reno</span></div><div class="executive-stamp" id="executiveStamp"><span id="stampLine1">FOUNDER</span><strong id="stampRole">CEO</strong><small>RENAI GVTL</small></div></div>
+     <div class="front-signature"><div><span class="signature-label">TYPED SIGNATURE</span><img id="signatureImage" class="signature-img hidden" alt="Tanda tangan pemegang kartu"><span id="signaturePlaceholder" class="signature-placeholder"></span></div><div class="executive-stamp" id="executiveStamp"><span id="stampLine1"></span><strong id="stampRole"></strong><small id="stampCompany"></small></div></div>
     </div>
    </div>
-   <div class="side-name" id="sideName" aria-label="Nama tampilan di ujung kartu">RENO</div>
-   <div class="front-foot"><span>RENAI · TECHNOLOGY / RESEARCH / DEVELOPMENT</span><span>EXECUTIVE SERIES · 2026</span></div>
+   <div class="side-name" id="sideName" aria-label="Nama tampilan di ujung kartu"></div>
+   <div class="front-foot"><span id="frontFooterText"></span><span id="frontSeriesText"></span></div>
    <div class="vertical-mark">RENAI GVTL · EXECUTIVE IDENTITY</div>
-   <div class="sample-mark">EXECUTIVE SERIES · 2026</div>
+   <div class="sample-mark" id="frontSampleSeries"></div>
   </section>
   <section class="card hidden" id="backCard">
    <svg class="back-world-map" viewBox="0 0 900 420" aria-hidden="true">
@@ -1483,8 +1493,8 @@ button:hover{filter:brightness(1.08)}
      <ellipse cx="450" cy="210" rx="330" ry="150"/>
     </g>
    </svg>
-   <div class="sample-mark back-sample-mark">CORPORATE IDENTITY · 2026</div>
-   <div class="back-head"><div><div class="back-title">CORPORATE IDENTITY</div><div class="back-sub">PT RENAI GVTL INDONESIA · INDONESIA</div></div><div class="card-code" id="backId">RENAI-CEO-001</div></div>
+   <div class="sample-mark back-sample-mark" id="backSampleSeries"></div>
+   <div class="back-head"><div><div class="back-title">CORPORATE IDENTITY</div><div class="back-sub" id="backCompanyName"></div></div><div class="card-code" id="backId"></div></div>
    <div class="back-main">
     <div class="details">
      <div class="detail address-detail"><label>Alamat perusahaan</label><div id="backAddress"></div></div>
@@ -1502,7 +1512,7 @@ button:hover{filter:brightness(1.08)}
      <img id="backEmblemImage" class="hidden" alt="Emblem belakang perusahaan">
      <span id="backEmblemPlaceholder">UPLOAD<br>EMBLEM</span>
     </div>
-    <div class="legal"><strong>KARTU IDENTITAS PERUSAHAAN</strong><span>Jika ditemukan, mohon kembalikan kepada PT RENAI GVTL Indonesia.</span></div>
+    <div class="legal"><strong id="backLegalTitle">KARTU IDENTITAS PERUSAHAAN</strong><span id="backReturnNote"></span></div>
    </div>
   </section>
  </div>
@@ -1519,6 +1529,11 @@ button:hover{filter:brightness(1.08)}
 const $ = id => document.getElementById(id);
 // One source field may feed multiple card locations. Keep every mapping explicit.
 const fieldTargets = {
+ companyNameInput:['frontCompanyName','backCompanyName'],
+ companyTaglineInput:['frontCompanyTagline'],
+ companyFooterInput:['frontCompanyFooter','frontFooterText'],
+ companySeriesInput:['frontSeriesText','frontSampleSeries','backSampleSeries'],
+ returnNoteInput:['backReturnNote'],
  nameInput:['frontName'],
  roleInput:['frontRole'],
  idInput:['frontId','backId'],
@@ -1549,11 +1564,11 @@ setBuiltinBackground('backCard', BUILTIN_BACKGROUNDS.back);
 
 function update(){
  Object.entries(fieldTargets).forEach(([source,targets])=>{
-  const text=value(source)||'—';
+  const text=value(source)||'';
   targets.forEach(target=>$(target).textContent=text);
  });
  $('frontNickname').textContent=value('nicknameInput') ? '“'+value('nicknameInput')+'”' : '';
- $('backValidity').textContent=(value('startDate')||'—')+' – '+(value('endDate')||'—');
+ $('backValidity').textContent=[value('startDate'),value('endDate')].filter(Boolean).join(' – ');
 }
 Object.keys(fieldTargets).concat(['startDate','endDate','nicknameInput']).forEach(id=>$(id).addEventListener('input',update));
 function upload(inputId,imgId,emptyId){
@@ -1673,16 +1688,16 @@ update();
 </script>
 
 <script>
-/* RENAI GVTL Identity Studio V10.5 — full role library, unified accent, signature baseline and PWA */
+/* RENAI GVTL Identity Studio V10.6 — privacy-first blank template and device data reset */
 (()=>{
  const $=id=>document.getElementById(id);
- const storeKey='renai-gvtl-identity-studio-v105';
- const inputIds=['nameInput','nicknameInput','roleInput','idInput','personalPhone','personalEmail','companyPhone','companyEmail','addressInput','statusInput','birthDateInput','startDate','endDate','urlInput','sideNameInput','signatureTextInput'];
- const reverseTargets={frontName:'nameInput',frontNickname:'nicknameInput',frontRole:'roleInput',frontId:'idInput',backId:'idInput',frontPhone:'personalPhone',backPersonalPhone:'personalPhone',backCompanyPhone:'companyPhone',backPersonalEmail:'personalEmail',backCompanyEmail:'companyEmail',backAddress:'addressInput',frontStatus:'statusInput',backStatus:'statusInput',frontBirthDate:'birthDateInput',sideName:'sideNameInput',signaturePlaceholder:'signatureTextInput'};
+ const storeKey='renai-gvtl-identity-studio-v106';
+ const inputIds=['companyNameInput','companyTaglineInput','companyFooterInput','companySeriesInput','returnNoteInput','nameInput','nicknameInput','roleInput','idInput','personalPhone','personalEmail','companyPhone','companyEmail','addressInput','statusInput','birthDateInput','startDate','endDate','urlInput','sideNameInput','signatureTextInput'];
+ const reverseTargets={frontCompanyName:'companyNameInput',backCompanyName:'companyNameInput',frontCompanyTagline:'companyTaglineInput',frontCompanyFooter:'companyFooterInput',frontFooterText:'companyFooterInput',frontSeriesText:'companySeriesInput',frontSampleSeries:'companySeriesInput',backSampleSeries:'companySeriesInput',backReturnNote:'returnNoteInput',frontName:'nameInput',frontNickname:'nicknameInput',frontRole:'roleInput',frontId:'idInput',backId:'idInput',frontPhone:'personalPhone',backPersonalPhone:'personalPhone',backCompanyPhone:'companyPhone',backPersonalEmail:'personalEmail',backCompanyEmail:'companyEmail',backAddress:'addressInput',frontStatus:'statusInput',backStatus:'statusInput',frontBirthDate:'birthDateInput',sideName:'sideNameInput',signaturePlaceholder:'signatureTextInput'};
  let restoring=false;
- function readState(){try{const current=localStorage.getItem(storeKey);if(current)return JSON.parse(current);return JSON.parse(localStorage.getItem('renai-gvtl-identity-studio-v104')||'{}')}catch(e){return {}}}
+ function readState(){try{const current=localStorage.getItem(storeKey);return current?JSON.parse(current):{}}catch(e){return {}}}
  function persist(){if(restoring)return;const state={inputs:{},texts:{},accent:$('accentColor')?.value||'#c4a879'};inputIds.forEach(id=>{if($(id))state.inputs[id]=$(id).value});document.querySelectorAll('#frontCard [data-card-editable],#backCard [data-card-editable]').forEach(el=>{if(el.id)state.texts[el.id]=el.innerHTML});try{localStorage.setItem(storeKey,JSON.stringify(state))}catch(e){/* Storage quota: text editing remains available for this session. */}}
- function applyAccent(hex){if(!/^#[0-9a-f]{6}$/i.test(hex))return;const n=parseInt(hex.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;document.documentElement.style.setProperty('--user-accent',hex);document.documentElement.style.setProperty('--user-accent-rgb',`${r},${g},${b}`);document.documentElement.style.setProperty('--gold',hex);document.documentElement.style.setProperty('--gold2',hex);document.documentElement.style.setProperty('--line',`rgba(${r},${g},${b},.62)`);document.documentElement.style.setProperty('--signature-ink',hex);document.documentElement.style.setProperty('--signature-pad-bg',((r*299+g*587+b*114)/1000)>155?'#f3f1ec':'#090b0d');if(window.renaiSignatureContext)window.renaiSignatureContext.strokeStyle=hex;if($('accentColor'))$('accentColor').value=hex;persist()}
+ function applyAccent(hex){if(!/^#[0-9a-f]{6}$/i.test(hex))return;const n=parseInt(hex.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;document.documentElement.style.setProperty('--user-accent',hex);document.documentElement.style.setProperty('--user-accent-rgb',`${r},${g},${b}`);document.documentElement.style.setProperty('--gold',hex);document.documentElement.style.setProperty('--gold2',hex);document.documentElement.style.setProperty('--line',`rgba(${r},${g},${b},.62)`);document.documentElement.style.setProperty('--signature-ink',hex);if(window.renaiSignatureContext)window.renaiSignatureContext.strokeStyle=hex;if($('accentColor'))$('accentColor').value=hex;persist()}
  function makeEditable(){document.querySelectorAll('#frontCard *,#backCard *').forEach(el=>{if(['IMG','SVG','PATH','G','CANVAS','STYLE','SCRIPT'].includes(el.tagName))return;const direct=[...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());if(direct){el.setAttribute('contenteditable','true');el.setAttribute('spellcheck','false');el.dataset.cardEditable='1';}})}
  function applySaved(){const state=readState();restoring=true;Object.entries(state.inputs||{}).forEach(([id,v])=>{if($(id))$(id).value=v});if(typeof update==='function')update();Object.entries(state.texts||{}).forEach(([id,v])=>{if($(id))$(id).innerHTML=v});if(state.accent)applyAccent(state.accent);restoring=false;}
  // Role templates keep the layout reusable for CEO, CTO and custom positions.
@@ -1711,7 +1726,7 @@ update();
 <script>
 /* Uploaded artwork is stored in IndexedDB so a hosted/PWA session can reopen the same design. */
 (()=>{
- const dbName='renai-gvtl-studio-assets-v104';let dbPromise;
+ const dbName='renai-gvtl-studio-assets-v106';let dbPromise;
  function db(){if(dbPromise)return dbPromise;dbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open(dbName,1);req.onupgradeneeded=()=>req.result.createObjectStore('assets');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});return dbPromise}
  async function put(key,data){try{const d=await db();await new Promise((res,rej)=>{const tx=d.transaction('assets','readwrite');tx.objectStore('assets').put(data,key);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}catch(e){console.warn('Asset storage unavailable',e)}}
  async function get(key){try{const d=await db();return await new Promise((res,rej)=>{const tx=d.transaction('assets','readonly'),q=tx.objectStore('assets').get(key);q.onsuccess=()=>res(q.result||null);q.onerror=()=>rej(q.error)})}catch(e){return null}}
@@ -1725,8 +1740,61 @@ update();
 </script>
 
 
+<style id="v105-unified-accent-and-signature">
+:root{--user-accent:#c4a879;--user-accent-rgb:196,168,121;--signature-ink:var(--user-accent)}
+/* One selected accent controls every CSS-based decorative accent on both card faces. */
+#frontCard,#backCard{border-color:rgba(var(--user-accent-rgb),.9)!important}
+#frontCard:after,#backCard:after{border-color:rgba(var(--user-accent-rgb),.48)!important}
+#frontCard:before{background:linear-gradient(125deg,transparent 0 67%,rgba(var(--user-accent-rgb),.12) 67.2%,transparent 67.6%),radial-gradient(ellipse at 8% 100%,rgba(var(--user-accent-rgb),.12),transparent 38%)!important}
+#frontCard .portrait-wrap,#frontCard .portrait-frame,#frontCard .photo-frame{border-color:var(--user-accent)!important;box-shadow:0 0 0 1px rgba(var(--user-accent-rgb),.28),0 0 14px rgba(var(--user-accent-rgb),.18)!important}
+#frontCard .seal,#frontCard .seal-fallback,#frontCard .seal-wrap{border-color:var(--user-accent)!important}
+#frontCard .executive-stamp,#frontCard .card-code,#backCard .card-code,#backCard .qr-box,#backCard .emblem-slot{border-color:var(--user-accent)!important}
+#frontCard .rule,#frontCard .front-meta>span,#frontCard .front-foot,#frontCard .vertical-mark,#backCard .back-head,#backCard .detail,#backCard .back-foot,#backCard .legal{border-color:rgba(var(--user-accent-rgb),.7)!important}
+#frontCard .side-name,#frontCard .company strong,#frontCard .eyebrow,#frontCard .role,#frontCard .meta b,#frontCard .signature-label,#frontCard .executive-stamp,#frontCard .front-foot,#frontCard .card-code,#backCard .back-title,#backCard .detail label,#backCard .qr-caption,#backCard .legal strong,#backCard .card-code{color:var(--user-accent)!important}
+#frontCard .signature-placeholder{border-bottom-color:var(--user-accent)!important;color:var(--user-accent)!important;text-shadow:0 1px 5px rgba(var(--user-accent-rgb),.35)!important}
+#frontCard .signature-img{filter:url(#renaiSignatureTint)!important;opacity:1;background:none!important;mix-blend-mode:normal!important}
+#backCard .back-world-map g{fill:var(--user-accent)!important}
+#backCard .back-world-map g[fill="none"]{stroke:var(--user-accent)!important}
+#signaturePad{border:1px solid var(--user-accent)!important;background-color:#090b0d!important;background-image:linear-gradient(to bottom,transparent calc(100% - 17px),rgba(var(--user-accent-rgb),.85) calc(100% - 17px),rgba(var(--user-accent-rgb),.85) calc(100% - 16px),transparent calc(100% - 16px))!important;box-shadow:inset 0 0 0 1px rgba(var(--user-accent-rgb),.12),0 0 10px rgba(var(--user-accent-rgb),.08)}
+.signature-editor{border-color:rgba(var(--user-accent-rgb),.65)!important}
+.color-presets .gold,.color-presets .blue,.color-presets .green,.color-presets .cyan,.color-presets .purple,.color-presets .red,.color-presets .silver{border-color:var(--user-accent)!important}
+#frontCard [contenteditable="true"]:focus,#backCard [contenteditable="true"]:focus{outline-color:var(--user-accent)!important}
+@media print{#signaturePad{background-image:linear-gradient(to bottom,transparent calc(100% - 17px),rgba(var(--user-accent-rgb),.85) calc(100% - 17px),rgba(var(--user-accent-rgb),.85) calc(100% - 16px),transparent calc(100% - 16px))!important}}
+</style>
 
 <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden"><filter id="renaiSignatureTint"><feFlood flood-color="var(--user-accent)" result="tint"/><feComposite in="tint" in2="SourceAlpha" operator="in"/></filter></svg>
+<style id="v106-privacy-first">
+.danger{background:#8f2832!important;border:1px solid #d45a65!important;color:#fff!important}
+.privacy-actions{margin-top:18px}
+.privacy-note{border-left:2px solid #b94a55;padding-left:10px}
+#frontCard .company strong:empty,#frontCard .company span:empty,#frontCard .company-line:empty,#frontCard .side-name:empty,#frontCard .front-foot span:empty,#frontCard .sample-mark:empty,#backCard .back-sub:empty,#backCard .legal span:empty{display:none}
+</style>
+<script id="v106-device-data-reset">
+(()=>{
+ const $=id=>document.getElementById(id);
+ try{localStorage.removeItem("renai-gvtl-identity-studio-v104");localStorage.removeItem("renai-gvtl-identity-studio-v105");}catch(e){}
+ try{const req=indexedDB.deleteDatabase("renai-gvtl-studio-assets-v104");req.onerror=()=>console.warn("Legacy asset database could not be removed");}catch(e){}
+ const button=$("clearDeviceData");
+ button?.addEventListener("click",async()=>{
+   const ok=window.confirm("Hapus semua data RENAI Identity Studio yang tersimpan di perangkat ini? Nama, alamat, kontak, foto, tanda tangan, logo, background unggahan, dan pengaturan akan dihapus. Aplikasi akan kembali kosong.");
+   if(!ok)return;
+   button.disabled=true;button.textContent="MENGHAPUS DATA…";
+   try{
+     ["renai-gvtl-identity-studio-v104","renai-gvtl-identity-studio-v105","renai-gvtl-identity-studio-v106"].forEach(k=>localStorage.removeItem(k));
+     await new Promise(resolve=>{
+       try{
+         const req=indexedDB.open("renai-gvtl-studio-assets-v106");
+         req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains("assets"))req.result.createObjectStore("assets");};
+         req.onsuccess=()=>{const db=req.result;if(!db.objectStoreNames.contains("assets")){db.close();resolve();return;}const tx=db.transaction("assets","readwrite");tx.objectStore("assets").clear();tx.oncomplete=()=>{db.close();resolve();};tx.onerror=()=>{db.close();resolve();};};
+         req.onerror=()=>resolve();
+       }catch(e){resolve();}
+     });
+     try{const legacy=indexedDB.deleteDatabase("renai-gvtl-studio-assets-v104");legacy.onerror=()=>{};}catch(e){}
+     location.reload();
+   }catch(e){button.disabled=false;button.textContent="HAPUS SEMUA DATA DI PERANGKAT";alert("Sebagian data tidak dapat dihapus. Coba tutup dan buka kembali aplikasi, lalu ulangi.");}
+ });
+})();
+</script>
 </body>
 </html>
 
@@ -1758,26 +1826,3 @@ update();
  .print-page .card{width:85.6mm!important;height:53.98mm!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important}
 }
 </style>
-
-<style id="v105-unified-accent-and-signature">
-:root{--user-accent:#c4a879;--user-accent-rgb:196,168,121;--signature-ink:var(--user-accent)}
-/* One selected accent controls every CSS-based decorative accent on both card faces. */
-#frontCard,#backCard{border-color:rgba(var(--user-accent-rgb),.9)!important}
-#frontCard:after,#backCard:after{border-color:rgba(var(--user-accent-rgb),.48)!important}
-#frontCard:before{background:linear-gradient(125deg,transparent 0 67%,rgba(var(--user-accent-rgb),.12) 67.2%,transparent 67.6%),radial-gradient(ellipse at 8% 100%,rgba(var(--user-accent-rgb),.12),transparent 38%)!important}
-#frontCard .portrait-wrap,#frontCard .portrait-frame,#frontCard .photo-frame{border-color:var(--user-accent)!important;box-shadow:0 0 0 1px rgba(var(--user-accent-rgb),.28),0 0 14px rgba(var(--user-accent-rgb),.18)!important}
-#frontCard .seal,#frontCard .seal-fallback,#frontCard .seal-wrap{border-color:var(--user-accent)!important}
-#frontCard .executive-stamp,#frontCard .card-code,#backCard .card-code,#backCard .qr-box,#backCard .emblem-slot{border-color:var(--user-accent)!important}
-#frontCard .rule,#frontCard .front-meta>span,#frontCard .front-foot,#frontCard .vertical-mark,#backCard .back-head,#backCard .detail,#backCard .back-foot,#backCard .legal{border-color:rgba(var(--user-accent-rgb),.7)!important}
-#frontCard .side-name,#frontCard .company strong,#frontCard .eyebrow,#frontCard .role,#frontCard .meta b,#frontCard .signature-label,#frontCard .executive-stamp,#frontCard .front-foot,#frontCard .card-code,#backCard .back-title,#backCard .detail label,#backCard .qr-caption,#backCard .legal strong,#backCard .card-code{color:var(--user-accent)!important}
-#frontCard .signature-placeholder{border-bottom-color:var(--user-accent)!important;color:var(--user-accent)!important;text-shadow:0 1px 5px rgba(var(--user-accent-rgb),.35)!important}
-#frontCard .signature-img{filter:url(#renaiSignatureTint)!important;opacity:1;background:none!important;mix-blend-mode:normal!important}
-#backCard .back-world-map g{fill:var(--user-accent)!important}
-#backCard .back-world-map g[fill="none"]{stroke:var(--user-accent)!important}
-#signaturePad{border:1px solid var(--user-accent)!important;background-color:var(--signature-pad-bg,#090b0d)!important;background-image:linear-gradient(to bottom,transparent calc(100% - 17px),rgba(var(--user-accent-rgb),.85) calc(100% - 17px),rgba(var(--user-accent-rgb),.85) calc(100% - 16px),transparent calc(100% - 16px))!important;box-shadow:inset 0 0 0 1px rgba(var(--user-accent-rgb),.12),0 0 10px rgba(var(--user-accent-rgb),.08)}
-.signature-editor{border-color:rgba(var(--user-accent-rgb),.65)!important}
-.color-presets .gold,.color-presets .blue,.color-presets .green,.color-presets .cyan,.color-presets .purple,.color-presets .red,.color-presets .silver{border-color:var(--user-accent)!important}
-#frontCard [contenteditable="true"]:focus,#backCard [contenteditable="true"]:focus{outline-color:var(--user-accent)!important}
-@media print{#signaturePad{background-image:linear-gradient(to bottom,transparent calc(100% - 17px),rgba(var(--user-accent-rgb),.85) calc(100% - 17px),rgba(var(--user-accent-rgb),.85) calc(100% - 16px),transparent calc(100% - 16px))!important}}
-</style>
-

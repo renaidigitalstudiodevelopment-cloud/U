@@ -1,36 +1,36 @@
-# RENAI GVTL Executive Identity Studio V10.5
+# RENAI GVTL Identity Studio V10.6 — Privacy-First
 
-Web-based editor for CEO, CTO and custom executive identity cards.
+A GitHub Pages-ready, installable PWA for designing and printing customizable identity cards.
 
-## Features
-- Preserves the V10.3 front/back card layout and built-in visual template.
-- Existing front and back background upload/replace/reset controls retained.
-- Edit text directly on the card preview (tap/click a text item).
-- Editable side-name label and signature text.
-- Draw a digital signature using touch or mouse; PNG signature upload remains available.
-- CEO / CTO role presets and custom role input.
-- Global CSS accent color picker and preset colors.
-- Print both sides at nominal PVC dimensions 85.60 × 53.98 mm; choose “Save as PDF” in the browser print dialog.
-- PWA manifest, install prompt and service-worker offline shell for GitHub Pages.
-- Form values and directly edited card text are saved locally in the browser.
+## What's new in V10.6
 
-## GitHub Pages deployment
-1. Upload `index.html`, `manifest.webmanifest`, `sw.js`, `icons/`, and `assets/` to the repository root (or keep their relative paths unchanged in a project subfolder).
-2. Enable GitHub Pages for the intended branch/folder.
-3. Open the HTTPS GitHub Pages URL. Use the browser menu / Install app to install the PWA.
-4. For PDF, choose **CETAK / SIMPAN PDF**, enable background graphics in the print dialog, and save as PDF.
+- All personal and company identity fields start blank. No CEO/founder sample name, birth date, phone, email, address, company name, ID number, status, validity dates, signature text, or side-name is prefilled.
+- Added editable company identity fields: company/organization name, tagline, footer/department description, card series, and return note.
+- Company and identity data on the card preview can be edited from the form or directly on editable text elements where present.
+- Changed the local-storage namespace to `renai-gvtl-identity-studio-v106`; V10.6 does not import previous V10.4/V10.5 identity data.
+- Legacy V10.4/V10.5 local identity keys and the old V10.4 uploaded-assets database are removed when V10.6 starts.
+- Added **HAPUS SEMUA DATA DI PERANGKAT**. It asks for confirmation, clears the V10.6 identity record and uploaded assets in IndexedDB, removes legacy records, then reloads the blank studio.
+- Existing card artwork, front/back background upload, unified accent controls, role library, digital signature pad, PDF print flow, and PWA shell are retained.
+- Service worker cache name bumped to V10.6 to prevent stale app-shell files after deployment.
 
-## Notes
-- PWA installation and service workers require HTTPS (GitHub Pages provides HTTPS).
-- The QR library is loaded from its existing CDN. Open the app online once so the browser can cache the script before using QR generation offline.
-- Text and form data are saved in local browser storage. Uploaded design images/backgrounds are stored in the app’s IndexedDB store when the browser permits it; clearing site data will remove locally stored assets, so keep source image files available.
-- A generated/drawn signature is a visual signature mark, not a cryptographic digital certificate or identity verification.
-- Before mass production, test print alignment, bleed/safe area, QR readability and actual PVC output.
+## Deploy to GitHub Pages
 
+1. Extract this ZIP.
+2. Upload the contents of this folder to the root of the GitHub repository (so `index.html`, `manifest.webmanifest`, and `sw.js` are at repository root).
+3. In GitHub, open **Settings → Pages**, choose the deployment branch and `/ (root)`, then save.
+4. Open the HTTPS GitHub Pages URL. Use the browser's **Install app / Add to Home Screen** option when available.
 
-## V10.5 — Unified Accent & Full Company Roles
-- Added a broad company-wide role library: board, executive, director, management, specialist, technical, administration, operations, and support positions. Custom roles remain available.
-- Role selection updates the card title, ID prefix, and small role stamp.
-- Unified the selected accent across CSS-based text, profile frames, seals, signature text/underline, borders, card details, and decorative map lines. Background artwork that is baked into uploaded images remains unchanged.
-- Kept the digital signature writing baseline visible at all times; the pen stroke follows the selected accent color.
-- Migrates saved form/text state from V10.4 where available.
+## Privacy notes
+
+- This is a client-side template. Identity form values and uploaded image assets are stored in the visitor's browser on that device; they are not written into the GitHub repository by the application.
+- Do not commit completed cards, personal photos, exported PDFs, or real identity data into the public repository.
+- The clear-data button removes this application's saved local identity fields and uploaded assets for the current origin/browser profile. It does not erase downloaded PDFs, screenshots, browser backups, or copies a user manually saved elsewhere.
+- GitHub Pages is static hosting. There is no central account, server database, or shared user profile in this package.
+
+## Print
+
+The print layout targets 85.60 × 53.98 mm. Use the browser's print dialog and select **Save as PDF** or a suitable printer. Check scaling, margins, and front/back alignment with a test print before PVC production.
+
+## Important
+
+A drawn or uploaded signature in this app is a visual signature image, not a certificate-backed digital signature or legally certified electronic signature. Confirm identity data and authorization before issuing cards.

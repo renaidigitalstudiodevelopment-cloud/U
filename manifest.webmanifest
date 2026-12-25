@@ -1,7 +1,7 @@
 {
   "name": "RENAI GVTL Executive Identity Studio",
   "short_name": "RENAI Identity",
-  "description": "Editable executive identity card designer and PDF print studio.",
+  "description": "Privacy-first editable identity card designer and PDF print studio.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
