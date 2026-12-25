@@ -1,0 +1,11 @@
+RENAI GVTL Identity Studio V159 — CLEAN PACKAGE
+
+- Menghapus file yang tidak direferensikan oleh halaman aktif atau runtime PWA.
+- Menghapus ikon duplikat di assets/icons; ikon resmi tetap di /icons.
+- Menghapus halaman projects-home.html yang tidak ditautkan oleh navigasi aktif.
+- Menghapus js/app.js yang tidak dimuat oleh halaman aktif.
+- Menghapus catatan deployment dan changelog versi lama dari paket distribusi.
+- Memperbarui cache namespace dan query asset ke V159.
+- Memperbarui daftar precache agar hanya menunjuk file yang masih ada.
+- Mempertahankan editor.html sebagai jalur kompatibilitas.
+- Tidak mengubah database proyek atau mekanisme penyimpanan pengguna.

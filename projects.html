@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<meta content="#080d18" name="theme-color"/>
+<meta content="RENAI GVTL Digital Identity Studio" name="application-name"/>
+<meta content="RENAI Identity" name="apple-mobile-web-app-title"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="yes" name="mobile-web-app-capable"/>
+<meta content="RENAI GVTL Identity Studio — desain, kelola, dan cetak kartu identitas PVC maupun employee badge." name="description"/>
+<link href="./manifest.webmanifest?v=159" rel="manifest"/>
+<link href="./icons/icon-192.png" rel="apple-touch-icon" sizes="192x192"/>
+<link href="./icons/icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<title>RENAI GVTL Identity Studio | V159 Modular Workspace</title>
+<link href="./css/layer-01.css?v=159" rel="stylesheet"/>
+<link href="./css/layer-02.css?v=159" rel="stylesheet"/>
+<link href="./css/layer-03.css?v=159" rel="stylesheet"/>
+<link href="./css/layer-04.css?v=159" rel="stylesheet"/>
+<link rel="stylesheet" href="./css/v157-feature-layer.css?v=159"><link rel="stylesheet" href="./css/modular-overrides.css?v=159"></head>
+<body>
+<div class="app">
+<header>
+<div class="brand"><div class="brand-mark">RG</div><div><h1>RENAI GVTL</h1><div class="sub">EXECUTIVE IDENTITY STUDIO</div></div></div>
+<div class="status">V156 · RESPONSIVE IDENTITY WORKSPACE</div>
+</header>
+<div class="layout">
+<aside class="panel"><nav aria-label="Navigasi pengaturan kartu" class="editor-nav"><button class="editor-nav-btn active" data-page="company" type="button">Perusahaan</button><button class="editor-nav-btn" data-page="identity" type="button">Data identitas</button><button class="editor-nav-btn" data-page="appearance" type="button">Tampilan</button><button class="editor-nav-btn" data-page="design" type="button">Desain kartu</button><button class="editor-nav-btn" data-page="export" type="button">Cetak &amp; ekspor</button><button class="editor-nav-btn" data-page="projects" type="button">Proyek</button><button class="editor-nav-btn" data-page="privacy" type="button">Keamanan data</button></nav><div class="editor-pages"><section class="editor-page active" data-page="company"><div class="page-intro"><h2>Perusahaan</h2><p>Identitas organisasi</p></div><h2>Company identity</h2><div class="field"><label>Nama perusahaan / organisasi</label><input id="companyNameInput" placeholder="Masukkan nama perusahaan" type="text" value=""/></div><div class="field"><label>Tagline / deskripsi perusahaan</label><input id="companyTaglineInput" placeholder="Masukkan tagline atau deskripsi" type="text" value=""/></div><div class="field"><label>Footer / bidang perusahaan</label><input id="companyFooterInput" placeholder="Contoh: TECHNOLOGY · RESEARCH · DEVELOPMENT" type="text" value=""/></div><div class="field"><label>Nama seri kartu</label><input id="companySeriesInput" placeholder="Contoh: EXECUTIVE SERIES" type="text" value=""/></div><div class="field"><label>Catatan pengembalian kartu</label><input id="returnNoteInput" placeholder="Masukkan catatan perusahaan" type="text" value=""/></div></section><section class="editor-page" data-page="identity"><div class="page-intro"><h2>Data identitas</h2><p>Informasi pemegang kartu</p></div><h2>Identity data</h2><div class="field"><label>Nama lengkap</label><input id="nameInput" type="text" value=""/></div><div class="field"><label>Nickname / nama panggilan (opsional)</label><input id="nicknameInput" placeholder="Opsional — isi jika diperlukan" type="text" value=""/></div><div class="field"><label>Jabatan</label><input id="roleInput" type="text" value=""/></div><div class="field"><label>Nomor ID</label><input id="idInput" type="text" value=""/></div><div class="field"><label>Telepon pribadi</label><input id="personalPhone" type="text" value=""/></div><div class="field"><label>Email pribadi</label><input id="personalEmail" placeholder="Lengkapi alamat email" type="email" value=""/></div><div class="field"><label>Telepon perusahaan</label><input id="companyPhone" type="text" value=""/></div><div class="field"><label>Email perusahaan</label><input id="companyEmail" type="email" value=""/></div><div class="field"><label>Alamat perusahaan</label><textarea id="addressInput"></textarea></div><div class="field"><label>Status perusahaan</label><input id="statusInput" type="text" value=""/></div><div class="field"><label>Tanggal lahir</label><input id="birthDateInput" type="text" value=""/></div><div class="field"><label>Berlaku mulai</label><input id="startDate" type="text" value=""/></div><div class="field"><label>Berlaku sampai</label><input id="endDate" type="text" value=""/></div><div class="field"><label>URL Company Profile untuk QR</label><input id="urlInput" placeholder="https://domain-perusahaan.com/profile" type="url" value=""/></div><div class="field"><label>Nama besar di ujung kartu</label><input id="sideNameInput" maxlength="24" type="text" value=""/></div><div class="field"><label>Teks tanda tangan (jika tidak memakai gambar)</label><input id="signatureTextInput" maxlength="32" type="text" value=""/></div><div class="field"><label>Jabatan / struktur organisasi</label><select id="rolePreset">
+<option value="custom">Custom / tulis jabatan sendiri</option>
+<optgroup label="Board &amp; Executive Leadership">
+<option value="chairman|Chairman of the Board|CHAIR">Chairman of the Board</option><option value="vice-chairman|Vice Chairman of the Board|VCHAIR">Vice Chairman of the Board</option><option value="commissioner|Commissioner|COMM">Commissioner</option><option value="president-commissioner|President Commissioner|PCOMM">President Commissioner</option><option value="ceo|Chief Executive Officer|CEO">CEO — Chief Executive Officer</option><option value="president|President|PRES">President</option><option value="vice-president|Vice President|VP">Vice President</option><option value="coo|Chief Operating Officer|COO">COO — Chief Operating Officer</option><option value="cfo|Chief Financial Officer|CFO">CFO — Chief Financial Officer</option><option value="cto|Chief Technology Officer|CTO">CTO — Chief Technology Officer</option><option value="cio|Chief Information Officer|CIO">CIO — Chief Information Officer</option><option value="cmo|Chief Marketing Officer|CMO">CMO — Chief Marketing Officer</option><option value="chro|Chief Human Resources Officer|CHRO">CHRO — Chief Human Resources Officer</option><option value="cpo|Chief Product Officer|CPO">CPO — Chief Product Officer</option><option value="ciso|Chief Information Security Officer|CISO">CISO — Chief Information Security Officer</option><option value="cso|Chief Strategy Officer|CSO">CSO — Chief Strategy Officer</option><option value="clo|Chief Legal Officer|CLO">CLO — Chief Legal Officer</option><option value="cdo|Chief Data Officer|CDO">CDO — Chief Data Officer</option><option value="cro|Chief Research Officer|CRO">CRO — Chief Research Officer</option><option value="founder|Founder|FND">Founder</option><option value="co-founder|Co-Founder|COFND">Co-Founder</option><option value="managing-director|Managing Director|MD">Managing Director</option><option value="executive-director|Executive Director|ED">Executive Director</option>
+</optgroup>
+<optgroup label="Directors &amp; Department Heads">
+<option value="director|Director|DIR">Director</option><option value="technical-director|Technical Director|TDIR">Technical Director</option><option value="finance-director|Finance Director|FDIR">Finance Director</option><option value="operations-director|Operations Director|ODIR">Operations Director</option><option value="hr-director|Human Resources Director|HRDIR">Human Resources Director</option><option value="it-director|IT Director|ITDIR">IT Director</option><option value="research-director|Research Director|RDIR">Research Director</option><option value="general-manager|General Manager|GM">General Manager</option><option value="deputy-general-manager|Deputy General Manager|DGM">Deputy General Manager</option><option value="head-of-department|Head of Department|HOD">Head of Department</option><option value="department-head|Department Head|DH">Department Head</option><option value="branch-manager|Branch Manager|BM">Branch Manager</option><option value="project-director|Project Director|PDIR">Project Director</option><option value="program-director|Program Director|PRDIR">Program Director</option>
+</optgroup>
+<optgroup label="Managers &amp; Supervisors">
+<option value="senior-manager|Senior Manager|SM">Senior Manager</option><option value="manager|Manager|MGR">Manager</option><option value="assistant-manager|Assistant Manager|AM">Assistant Manager</option><option value="project-manager|Project Manager|PM">Project Manager</option><option value="product-manager|Product Manager|PDM">Product Manager</option><option value="engineering-manager|Engineering Manager|EM">Engineering Manager</option><option value="research-manager|Research Manager|RM">Research Manager</option><option value="team-leader|Team Leader|TL">Team Leader</option><option value="supervisor|Supervisor|SUP">Supervisor</option><option value="coordinator|Coordinator|COORD">Coordinator</option><option value="shift-leader|Shift Leader|SL">Shift Leader</option>
+</optgroup>
+<optgroup label="Professional, Technical &amp; Specialist">
+<option value="principal-researcher|Principal Researcher|PR">Principal Researcher</option><option value="researcher|Researcher|RES">Researcher</option><option value="senior-engineer|Senior Engineer|SENG">Senior Engineer</option><option value="engineer|Engineer|ENG">Engineer</option><option value="software-architect|Software Architect|SWA">Software Architect</option><option value="software-developer|Software Developer|DEV">Software Developer</option><option value="ai-engineer|AI Engineer|AIENG">AI Engineer</option><option value="data-scientist|Data Scientist|DS">Data Scientist</option><option value="data-analyst|Data Analyst|DA">Data Analyst</option><option value="cybersecurity-specialist|Cybersecurity Specialist|CYBER">Cybersecurity Specialist</option><option value="system-administrator|System Administrator|SYSADMIN">System Administrator</option><option value="network-engineer|Network Engineer|NETENG">Network Engineer</option><option value="ui-ux-designer|UI/UX Designer|UX">UI/UX Designer</option><option value="product-designer|Product Designer|PD">Product Designer</option><option value="business-analyst|Business Analyst|BA">Business Analyst</option><option value="legal-counsel|Legal Counsel|LEGAL">Legal Counsel</option><option value="accountant|Accountant|ACC">Accountant</option><option value="hr-specialist|HR Specialist|HR">HR Specialist</option><option value="marketing-specialist|Marketing Specialist|MKT">Marketing Specialist</option><option value="communications-specialist|Communications Specialist|COMMS">Communications Specialist</option><option value="quality-assurance|Quality Assurance Specialist|QA">Quality Assurance Specialist</option><option value="technical-writer|Technical Writer|TW">Technical Writer</option>
+</optgroup>
+<optgroup label="Administration &amp; Operations">
+<option value="administrator|Administrator|ADMIN">Administrator</option><option value="executive-assistant|Executive Assistant|EA">Executive Assistant</option><option value="personal-assistant|Personal Assistant|PA">Personal Assistant</option><option value="office-manager|Office Manager|OFFMGR">Office Manager</option><option value="operations-officer|Operations Officer|OPS">Operations Officer</option><option value="finance-officer|Finance Officer|FIN">Finance Officer</option><option value="hr-officer|HR Officer|HRO">HR Officer</option><option value="legal-officer|Legal Officer|LO">Legal Officer</option><option value="procurement-officer|Procurement Officer|PROC">Procurement Officer</option><option value="customer-support|Customer Support Officer|CS">Customer Support Officer</option><option value="public-relations|Public Relations Officer|PR">Public Relations Officer</option><option value="staff|Staff Member|STAFF">Staff Member</option><option value="officer|Officer|OFF">Officer</option><option value="associate|Associate|ASC">Associate</option><option value="intern|Intern|INT">Intern</option><option value="trainee|Trainee|TRN">Trainee</option>
+</optgroup>
+</select><p class="hint">Pilih jabatan dari struktur organisasi atau gunakan Custom untuk memasukkan jabatan khusus.</p></div></section><section class="editor-page" data-page="appearance"><div class="page-intro"><h2>Tampilan</h2><p>Tanda tangan dan aksen</p></div><h2 style="margin-top:20px">Digital signature</h2><div class="signature-editor"><canvas aria-label="Area gambar tanda tangan" height="180" id="signaturePad" width="720"></canvas><div class="signature-actions"><button class="secondary" id="clearSignature" type="button">HAPUS TANDA TANGAN</button><span class="hint">Gambar dengan jari atau mouse.</span></div></div><h2 style="margin-top:20px">Accent color</h2><div class="field"><label>Warna aksen tulisan, garis, dan elemen CSS</label><input id="accentColor" type="color" value="#c4a879"/></div><div class="color-presets"><button class="swatch gold" data-accent="#c4a879" type="button">Emas</button><button class="swatch blue" data-accent="#168cff" type="button">Biru</button><button class="swatch green" data-accent="#00a875" type="button">Hijau</button><button class="swatch cyan" data-accent="#00cfe8" type="button">Cyan</button><button class="swatch purple" data-accent="#9a70ff" type="button">Ungu</button><button class="swatch red" data-accent="#d94b62" type="button">Merah</button><button class="swatch silver" data-accent="#d2d8e0" type="button">Perak</button></div><p class="hint">Aksen yang tertanam di gambar background tidak berubah. Warna teks dan elemen aksen berbasis CSS akan mengikuti pilihan ini.</p><h2 style="margin-top:20px">Edit langsung pada kartu</h2><p class="hint">Ketuk tulisan pada preview untuk mengeditnya langsung. Tata letak dan posisi elemen tetap mengikuti template. Perubahan teks dan data formulir disimpan otomatis pada perangkat ini.</p>
+<h2 style="margin-top:22px">Pengaturan tipografi terpisah</h2>
+<div class="field"><label for="frontFontScale">Ukuran font kartu depan · <output id="frontFontScaleValue">100%</output></label><input id="frontFontScale" max="150" min="60" step="1" type="range" value="100"/></div>
+<div class="field"><label for="backFontScale">Ukuran font kartu belakang · <output id="backFontScaleValue">100%</output></label><input id="backFontScale" max="150" min="60" step="1" type="range" value="100"/></div>
+<div class="field"><label for="ownerNameFontScale">Ukuran font nama lengkap pemilik · <output id="ownerNameFontScaleValue">100%</output></label><input id="ownerNameFontScale" max="150" min="45" step="1" type="range" value="100"/></div>
+<div class="field"><label for="frontFontBrightness">Kecerahan tulisan depan · <output id="frontFontBrightnessValue">100%</output></label><input id="frontFontBrightness" max="150" min="40" step="1" type="range" value="100"/></div>
+<div class="field"><label for="backFontBrightness">Kecerahan tulisan belakang · <output id="backFontBrightnessValue">100%</output></label><input id="backFontBrightness" max="150" min="40" step="1" type="range" value="100"/></div>
+<div class="field renai-object-picker">
+<label>Pilih objek yang ingin diedit</label>
+<div aria-label="Pilih objek kartu" class="renai-object-grid" id="renaiObjectGrid" role="group">
+<button class="renai-object-btn active" data-object="identity" type="button"><span>▤</span>Identitas<small>1 kelompok</small></button>
+<button class="renai-object-btn" data-object="phone" type="button"><span>☎</span>Telepon<small>Nomor pribadi</small></button>
+<button class="renai-object-btn" data-object="birth-date" type="button"><span>▦</span>Tanggal lahir<small>Teks tanggal</small></button>
+<button class="renai-object-btn" data-object="front-status" type="button"><span>◈</span>Status depan<small>Status perusahaan</small></button>
+<button class="renai-object-btn" data-object="back-status" type="button"><span>◈</span>Status belakang<small>Status perusahaan</small></button>
+<button class="renai-object-btn" data-object="back-phone-personal" type="button"><span>☎</span>Telepon belakang<small>Telepon pribadi</small></button>
+<button class="renai-object-btn" data-object="back-phone-company" type="button"><span>☎</span>Telepon kantor<small>Telepon perusahaan</small></button>
+<button class="renai-object-btn" data-object="back-address" type="button"><span>⌂</span>Alamat belakang<small>Alamat perusahaan</small></button>
+<button class="renai-object-btn" data-object="back-email" type="button"><span>✉</span>Email belakang<small>Informasi email</small></button>
+<button class="renai-object-btn" data-object="back-validity" type="button"><span>▤</span>Masa berlaku<small>Tanggal berlaku</small></button>
+<button class="renai-object-btn" data-object="portrait-wrap" type="button"><span>▣</span>Foto<small>Portrait</small></button>
+<button class="renai-object-btn" data-object="company" type="button"><span>▥</span>Perusahaan<small>Nama &amp; tagline</small></button>
+<button class="renai-object-btn" data-object="logo" type="button"><span>✧</span>Logo<small>Brand</small></button>
+<button class="renai-object-btn" data-object="seal-wrap" type="button"><span>◉</span>Emblem<small>Kanan atas</small></button>
+<button class="renai-object-btn" data-object="digital-globe" type="button"><span>◎</span>Globe<small>Artwork</small></button>
+<button class="renai-object-btn" data-object="front-foot" type="button"><span>▰</span>Footer<small>Bagian bawah</small></button>
+<button class="renai-object-btn" data-object="front-signature" type="button"><span>✍</span>Tanda tangan<small>1 kelompok</small></button>
+<button class="renai-object-btn" data-object="side-name" type="button"><span>Ｔ</span>Nama sisi<small>Teks terpisah</small></button>
+<button class="renai-object-btn" data-object="executive-stamp" type="button"><span>▣</span>Stempel<small>Terpisah</small></button>
+<button class="renai-object-btn" data-object="back-main" type="button"><span>▤</span>Isi belakang<small>1 kelompok</small></button>
+<button class="renai-object-btn" data-object="back-emblem" type="button"><span>◉</span>Emblem belakang<small>Terpisah</small></button>
+<button class="renai-object-btn" data-object="back-head" type="button"><span>▥</span>Header belakang<small>1 kelompok</small></button>
+<button class="renai-object-btn" data-object="back-foot" type="button"><span>▰</span>Footer belakang<small>1 kelompok</small></button>
+<button class="renai-object-btn" data-object="back-code" type="button"><span>＃</span>Kode belakang<small>Terpisah</small></button>
+<button class="renai-object-btn" data-object="back-sample" type="button"><span>◎</span>Watermark belakang<small>Terpisah</small></button>
+<button class="renai-object-btn" data-object="qr-box" type="button"><span>▦</span>QR Code<small>Belakang</small></button>
+</div>
+<select aria-hidden="true" id="layoutTarget" tabindex="-1">
+<option value="identity">Blok identitas / nama</option><option value="portrait-wrap">Foto portrait</option><option value="company">Identitas perusahaan</option><option value="digital-globe">Globe digital</option><option value="front-foot">Footer kartu</option><option value="seal-wrap">Emblem kanan atas</option><option value="logo">Logo perusahaan</option><option value="signature-block">Blok tanda tangan digital</option><option value="signature-mark">Coretan tanda tangan</option><option value="executive-stamp">Stempel eksekutif</option><option value="card-head">Header perusahaan</option><option value="front-body">Area isi depan</option><option value="eyebrow">Label Executive Identity</option><option value="person">Nama pemegang kartu</option><option value="role">Jabatan</option><option value="meta">Informasi telepon / tanggal / status</option><option value="side-name">Nama besar sisi kanan</option><option value="back-head">Header belakang</option><option value="back-main">Isi belakang</option><option value="qr-box">QR Code</option><option value="back-foot">Footer belakang</option>
+</select>
+<p class="renai-selected-status" id="renaiSelectedStatus">Objek aktif: Identitas · kelompok nama, jabatan, dan informasi utama</p>
+</div>
+<div class="field"><label for="layoutObjectText">Edit teks objek terpilih</label><input disabled="" id="layoutObjectText" placeholder="Pilih Telepon, Tanggal lahir, atau Status untuk mengedit teks" type="text"/></div><input disabled="" hidden="" id="layoutPhoneText" type="text"/>
+<div class="field"><label for="layoutFontScale">Ukuran font objek · <output id="layoutFontScaleValue">100%</output></label><input id="layoutFontScale" max="200" min="50" step="1" type="range" value="100"/></div>
+<div class="field"><label for="layoutScale">Ukuran elemen · <output id="layoutScaleValue">100%</output></label><input id="layoutScale" max="150" min="60" step="1" type="range" value="100"/></div>
+<div class="field"><label for="layoutX">Geser horizontal · <output id="layoutXValue">0</output></label><input id="layoutX" max="1000" min="-1000" step="1" type="range" value="0"/></div>
+<div class="field"><label for="layoutY">Geser vertikal · <output id="layoutYValue">0</output></label><input id="layoutY" max="700" min="-700" step="1" type="range" value="0"/></div>
+<div class="actions"><button class="secondary" id="resetLayoutControls" type="button">RESET TATA LETAK</button><button class="secondary" id="resetAllLayoutControls" type="button">RESET SEMUA TATA LETAK</button></div>
+<p class="hint">Setiap objek depan dan belakang memiliki ukuran font, ukuran elemen, lebar, tinggi, posisi, transparansi, warna, ketebalan, jarak huruf, dan perataan tersendiri. Rotasi sengaja tidak disediakan. Rentang geser diperluas agar objek dapat dipindahkan hampir sepanjang bidang kartu. RESET SEMUA mengembalikan seluruh ukuran, tipografi, kecerahan, dan posisi ke nilai awal. Perubahan disimpan otomatis di perangkat.</p>
+</section><section class="editor-page" data-page="design"><div class="page-intro"><h2>Desain kartu</h2><p>Format, latar, dan aset</p></div><h2 style="margin-top:20px">Format &amp; pengaturan kartu</h2><div class="field"><label for="cardFormat">Format kartu</label><select id="cardFormat"><option value="pvc-landscape">PVC standar horizontal · 85,60 × 53,98 mm</option><option value="employee-vertical">Employee badge vertikal · 53,98 × 85,60 mm</option></select></div><div class="field"><label for="printSides">Sisi yang dicetak</label><select id="printSides"><option value="both">Depan + belakang</option><option value="front">Depan saja</option><option value="back">Belakang saja</option></select></div><h2 style="margin-top:20px">Kecerahan latar belakang</h2><div class="field"><label for="frontBgBrightness">Kecerahan latar depan · <output id="frontBgBrightnessValue">72%</output></label><input id="frontBgBrightness" max="100" min="15" step="1" type="range" value="72"/></div><div class="field"><label for="backBgBrightness">Kecerahan latar belakang · <output id="backBgBrightnessValue">72%</output></label><input id="backBgBrightness" max="100" min="15" step="1" type="range" value="72"/></div><p class="hint">Pengaturan kecerahan berlaku pada gambar latar, bukan tulisan atau foto pemegang kartu. Setiap sisi memiliki pengaturan terpisah dan tersimpan otomatis di perangkat ini.</p><h2 style="margin-top:20px">Design assets</h2><div class="uploads">
+<label class="upload">＋ Foto globe / dunia<input accept="image/*" id="globeUpload" type="file"/></label>
+<label class="upload">＋ Latar depan kartu<input accept="image/*" id="frontBgUpload" type="file"/></label>
+<label class="upload">＋ Latar belakang kartu<input accept="image/*" id="backBgUpload" type="file"/></label>
+<label class="upload">↺ Reset latar &amp; globe<input id="resetDesign" type="button" value="Reset"/></label>
+</div><p class="hint">Pilih gambar latar depan atau belakang. Gambar latar diberi lapisan gelap agar teks tetap terbaca. Gunakan gambar beresolusi tinggi dan berlisensi/berizin.</p><div class="uploads">
+<label class="upload">＋ Upload foto<input accept="image/*" id="photoUpload" type="file"/></label>
+<label class="upload">＋ Upload logo<input accept="image/*" id="logoUpload" type="file"/></label>
+<label class="upload">＋ Upload tanda tangan (PNG transparan)<input accept="image/*" id="signatureUpload" type="file"/></label>
+<label class="upload">＋ Emblem / seal depan<input accept="image/*" id="sealUpload" type="file"/></label>
+<label class="upload emblem-upload-control">＋ Upload emblem belakang<input accept="image/*" id="backEmblemUpload" type="file"/></label>
+<button class="secondary" id="clearBackEmblem" type="button">HAPUS EMBLEM BELAKANG</button>
+</div></section><section class="editor-page" data-page="export"><div class="page-intro"><h2>Cetak &amp; ekspor</h2><p>Hasil akhir kartu</p></div><div class="field"><label for="printPaperMode">Mode halaman PDF</label><select id="printPaperMode"><option value="pvc">Kartu PVC asli · 85,60 × 53,98 mm</option><option value="a4">Lembar A4 · kartu ukuran asli di tengah</option></select></div>
+<div class="actions">
+<button id="pngFrontBtn" type="button">UNDUH GAMBAR DEPAN (PNG)</button><button class="secondary" id="pngBackBtn" type="button">UNDUH GAMBAR BELAKANG (PNG)</button><button class="secondary" id="jpgFrontBtn" type="button">UNDUH DEPAN (JPG)</button><button class="secondary" id="jpgBackBtn" type="button">UNDUH BELAKANG (JPG)</button><button id="printBtn" type="button">CETAK / SIMPAN PDF</button>
+<button aria-hidden="true" hidden="" id="refreshQR" type="button">QR AUTO UPDATE</button>
+<button class="secondary" hidden="" id="installApp" type="button">INSTAL APLIKASI</button>
+</div><p class="hint">Unduh PNG adalah cara utama menyimpan desain. File PNG dibuat tajam dengan rasio kartu CR80. PDF tetap tersedia sebagai pilihan tambahan. Nickname bersifat opsional. Upload tanda tangan PNG transparan untuk hasil terbaik. Emblem dapat memakai logo alternatif atau simbol resmi perusahaan.</p><p class="hint">Email pribadi masih berupa teks tanpa domain karena alamat lengkap belum diberikan. Periksa semua data sebelum mencetak. QR akan aktif setelah URL Company Profile dimasukkan.</p><p class="hint">Area emblem di bagian belakang sengaja dikosongkan agar emblem resmi dapat kamu tambahkan sendiri.</p></section><section class="editor-page" data-page="projects"><div class="page-intro"><h2>Proyek</h2><p>Simpan dan kelola banyak desain kartu secara terpisah</p></div><div class="field"><label for="projectName">Nama proyek</label><input id="projectName" maxlength="70" placeholder="Contoh: Kartu Direktur - 2026" type="text"/></div><div class="actions"><button id="saveProjectBtn" type="button">SIMPAN PROYEK</button><button class="secondary" id="newProjectBtn" type="button">BUAT PROYEK BARU</button></div><p class="hint" id="projectStatus">Perubahan editor tidak otomatis menimpa proyek tersimpan. Tekan Simpan Proyek untuk memperbarui proyek aktif.</p><h3>Proyek tersimpan</h3><div class="project-list" id="projectList"><p class="hint">Belum ada proyek tersimpan.</p></div></section><section class="editor-page" data-page="privacy"><div class="page-intro"><h2>Keamanan data</h2><p>Pengelolaan data perangkat</p></div><div class="actions privacy-actions">
+<button class="danger" id="clearDeviceData" type="button">HAPUS SEMUA DATA DI PERANGKAT</button>
+</div><p class="hint privacy-note">Data identitas, foto, tanda tangan, logo, dan background yang kamu unggah disimpan secara lokal pada perangkat ini. Gunakan tombol hapus untuk mengosongkan seluruh data aplikasi di perangkat.</p></section></div></aside>
+<main class="preview">
+<div class="preview-top"><h2>LIVE CARD PREVIEW</h2><div class="tabs"><button class="active" id="frontTab" type="button">DEPAN</button><button class="secondary" id="backTab" type="button">BELAKANG</button></div></div>
+<div class="stage">
+<section class="card" id="frontCard">
+<div class="card-head">
+<div class="logo-fallback" id="logoFallback">RG</div><img alt="Logo perusahaan" class="logo hidden" id="logoImage"/>
+<div class="company"><strong id="frontCompanyName"></strong><span id="frontCompanyTagline"></span><small class="company-line" id="frontCompanyFooter"></small></div>
+<div class="seal-wrap"><div class="seal" id="sealFallback">RG<br/><small>EXECUTIVE</small></div><img alt="Emblem perusahaan" class="seal-img hidden" id="sealImage"/><div class="card-code" id="frontId"></div></div>
+</div>
+<div class="front-body">
+<div class="portrait-wrap"><div class="photo-empty" id="photoEmpty">UPLOAD<br/>PORTRAIT</div><img alt="Foto pemegang kartu" class="portrait hidden" id="portrait"/></div>
+<div class="identity">
+<div class="eyebrow">Executive identity</div>
+<h3 class="person" id="frontName"></h3>
+<div class="nickname" id="frontNickname"></div>
+<div class="role" id="frontRole"></div>
+<div class="rule"></div>
+<div class="meta front-meta">
+<span><b>TELEPON PRIBADI</b><span id="frontPhone"></span></span>
+<span class="birth-meta"><b>TANGGAL LAHIR</b><span id="frontBirthDate"></span></span>
+<span><b>STATUS</b><span id="frontStatus"></span></span>
+</div>
+<div class="front-signature"><div><span class="signature-label">TYPED SIGNATURE</span><img alt="Tanda tangan pemegang kartu" class="signature-img hidden" id="signatureImage"/><span class="signature-placeholder" id="signaturePlaceholder"></span></div><div class="executive-stamp" id="executiveStamp"><span id="stampLine1"></span><strong id="stampRole"></strong><small id="stampCompany"></small></div></div>
+</div>
+</div>
+<div aria-label="Nama tampilan di ujung kartu" class="side-name" id="sideName"></div>
+<div class="front-foot"><span id="frontFooterText"></span><span id="frontSeriesText"></span></div>
+<div class="vertical-mark">RENAI GVTL · EXECUTIVE IDENTITY</div>
+<div class="sample-mark" id="frontSampleSeries"></div>
+</section>
+<section class="card hidden" id="backCard">
+<svg aria-hidden="true" class="back-world-map" viewbox="0 0 900 420">
+<g fill="#c7b58f" opacity=".18">
+<path d="M74 102l35-40 61-18 44 16 23 36-18 27-32 7-14 34-29 19-19 39-27-12-13-42-31-23z"></path>
+<path d="M245 220l34 8 30 35-5 48-23 47-17 44-20-34 1-47-22-42z"></path>
+<path d="M390 91l32-24 49 5 22 21 48-5 52 26-14 28-49 7-23 29-36-5-31 21-33-17-17-34-42-12z"></path>
+<path d="M506 205l45-18 41 19 16 47-27 45-16 60-37 26-23-40-6-59-28-38z"></path>
+<path d="M677 286l38-15 37 23-8 38-48 12-28-23z"></path>
+<path d="M730 98l28-15 38 14 9 28-28 19-37-14z"></path>
+</g>
+<g fill="none" opacity=".15" stroke="#c7b58f" stroke-width="1">
+<path d="M25 210h850M450 25v370"></path>
+<ellipse cx="450" cy="210" rx="330" ry="150"></ellipse>
+</g>
+</svg>
+<div class="sample-mark back-sample-mark" id="backSampleSeries"></div>
+<div class="back-head"><div><div class="back-title">CORPORATE IDENTITY</div><div class="back-sub" id="backCompanyName"></div></div><div class="card-code" id="backId"></div></div>
+<div class="back-main">
+<div class="details">
+<div class="detail address-detail"><label>Alamat perusahaan</label><div id="backAddress"></div></div>
+<div class="detail phone-personal"><label>Telepon pribadi</label><div id="backPersonalPhone"></div></div>
+<div class="detail phone-company"><label>Telepon perusahaan</label><div id="backCompanyPhone"></div></div>
+<div class="detail email-personal"><label>Email pribadi</label><div id="backPersonalEmail"></div></div>
+<div class="detail email-company"><label>Email perusahaan</label><div id="backCompanyEmail"></div></div>
+<div class="detail status-detail"><label>Status perusahaan</label><div id="backStatus"></div></div>
+<div class="detail validity-detail"><label>Masa berlaku</label><div id="backValidity"></div></div>
+</div>
+<div class="qr-box"><div id="qr"><span style="font-size:8px;color:#333;text-align:center">MASUKKAN URL<br/>COMPANY PROFILE</span></div><div class="qr-caption">SCAN COMPANY PROFILE</div></div>
+</div>
+<div class="back-foot">
+<div aria-label="Pratinjau emblem perusahaan" class="emblem-slot" id="backEmblemSlot">
+<img alt="Emblem belakang perusahaan" class="hidden" id="backEmblemImage"/>
+<span id="backEmblemPlaceholder">UPLOAD<br/>EMBLEM</span>
+</div>
+<div class="legal"><strong id="backLegalTitle">KARTU IDENTITAS PERUSAHAAN</strong><span id="backReturnNote"></span></div>
+</div>
+</section>
+</div>
+<p class="note">Pratinjau desain. Pastikan logo, URL QR, alamat email, nomor ID, dan kewenangan penerbitan sudah benar sebelum produksi PVC.</p>
+</main>
+</div>
+</div>
+<div aria-hidden="true" class="hidden" id="printRoot">
+<div class="print-page" id="printFront"><div class="stage print-stage"></div></div>
+<div class="print-page" id="printBack"><div class="stage print-stage"></div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="./js/legacy-01.js?v=159"></script>
+<script src="./js/legacy-02.js?v=159"></script>
+<script src="./js/legacy-03.js?v=159"></script>
+<link href="./css/layer-05.css?v=159" rel="stylesheet"/>
+<svg aria-hidden="true" height="0" style="position:absolute;overflow:hidden" width="0"><filter id="renaiSignatureTint"><feflood flood-color="var(--user-accent)" result="tint"></feflood><fecomposite in="tint" in2="SourceAlpha" operator="in"></fecomposite></filter></svg>
+<link href="./css/layer-06.css?v=159" rel="stylesheet"/>
+<script src="./js/legacy-04.js?v=159"></script>
+<link href="./css/layer-07.css?v=159" rel="stylesheet"/>
+<link href="./css/layer-08.css?v=159" rel="stylesheet"/>
+<nav class="renai-bottom-nav" aria-label="Navigasi utama">
+<button type="button" data-page="projects"><span class="nav-icon">▣</span><span class="nav-label">Proyek</span></button>
+<button type="button" data-page="company" class="active"><span class="nav-icon">▦</span><span class="nav-label">Perusahaan</span></button>
+<a class="renai-home-center" href="./index.html" aria-label="Beranda"><span class="nav-icon">⌂</span><span class="nav-label">Beranda</span></a>
+<button type="button" data-page="design"><span class="nav-icon">◇</span><span class="nav-label">Desain</span></button>
+<button type="button" data-page="settings"><span class="nav-icon">⚙</span><span class="nav-label">Pengaturan</span></button>
+</nav>
+<script src="./js/legacy-05.js?v=159"></script>
+<link href="./css/layer-09.css?v=159" rel="stylesheet"/>
+<script src="./js/legacy-06.js?v=159"></script>
+<link href="./css/layer-10.css?v=159" rel="stylesheet"/>
+<link href="./css/layer-11.css?v=159" rel="stylesheet"/>
+<link href="./css/layer-12.css?v=159" rel="stylesheet"/>
+<script src="./js/upgrade-v14.js?v=159"></script>
+<link href="./css/layer-13.css?v=159" rel="stylesheet"/>
+<script src="./js/legacy-07.js?v=159"></script>
+<script src="./js/studio-v155.js?v=159"></script>
+<script src="./js/studio-v156.js?v=159"></script>
+<script src="./js/studio-v157.js?v=159"></script>
+<script src="./js/page-router.js?v=159"></script><script src="./js/pwa.js?v=159"></script></body>
+</html>
