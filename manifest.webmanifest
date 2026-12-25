@@ -1,25 +1,18 @@
 {
-  "name": "RENAI GVTL Executive Identity Studio",
-  "short_name": "RENAI Identity",
-  "description": "Privacy-first editable identity card designer and PDF print studio.",
+  "id": "./",
+  "name": "RENAI GVTL Identity Studio V14",
+  "short_name": "RENAI Studio",
+  "description": "Professional digital identity design studio with offline editing, high-resolution export, and batch PVC printing.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#101112",
-  "theme_color": "#101112",
+  "background_color": "#080d18",
+  "theme_color": "#080d18",
+  "categories": ["productivity", "design"],
   "icons": [
-    {
-      "src": "./icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "./icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
