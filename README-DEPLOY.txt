@@ -1,4 +1,4 @@
-RENAI GVTL IDENTITY STUDIO — RELEASE V153
+RENAI GVTL IDENTITY STUDIO — RELEASE V154
 
 ISI PAKET
 - index.html
@@ -52,16 +52,21 @@ CATATAN
 - V152 memperbaiki ketidaksesuaian versi dan jalur cache yang ditemukan pada V151. Ini belum dapat membuktikan penyebab renderer crash di perangkat tanpa log Android/Chrome. Uji setelah deploy tetap diperlukan.
 
 
-RELEASE V153 — PROJECT RESTORE & AUTOSAVE REPAIR
-- Added automatic restoration of the last active project from the existing IndexedDB project store on startup. Existing V151 project records are retained and remain readable.
-- Added serialized, debounced autosave after editor input/change and per-object layout controls. The explicit Save button now uses the same awaited IndexedDB write path.
-- Added save flushing on visibilitychange to hidden and pagehide as a best-effort lifecycle fallback. The UI reports saving, saved, and failed states; saved is shown only after the IndexedDB transaction completes.
-- Snapshot coverage now includes identified form controls, editable card text, image data, readable background images, canvas content, range values, typography/layout LocalStorage state, and signature canvas.
-- Restore waits for image decoding and font readiness, reapplies object transforms and per-object style controls, and rerenders after restoring values. Project switching rebinds the active project ID so autosave does not overwrite another project.
-- The Service Worker shell cache and editor URL are advanced together to V153. Only prior caches with this application's cache prefix are removed; IndexedDB and LocalStorage project data are not cleared.
-- No rotation feature was added. Existing editor UI, menus, assets, export, and print implementation are retained.
+RELEASE V154 — PROJECT PERSISTENCE & RESTORE REPAIR
+- Project restore now runs at startup after IndexedDB artwork restoration; it reopens the last active project, or the most recently updated project when the active pointer is missing.
+- Project snapshots now include complete front/back card DOM markup and root classes/styles in addition to inputs, control values, editable text, object layout, image/background data URLs, ranges, accent, and signature pixels. This preserves V14 per-element styles, dragged positions, decorative elements, and visibility state.
+- Project-specific snapshots are written to the existing renai-gvtl-projects-v151 IndexedDB database. Existing project records and the legacy asset database are not deleted or migrated destructively.
+- Debounced autosave is connected to editor inputs, contenteditable text, direct card DOM/style changes, object controls, signature drawing, and page lifecycle events (visibilitychange/pagehide). Explicit Save waits for the IndexedDB transaction to complete before showing Tersimpan.
+- Opening a different project flushes pending edits to the previous project first. Starting a new project saves the previous active project and restores the editor's pristine card structure; it does not delete prior projects.
+- The V14 global saved design may still load during legacy initialization, but the active project's complete snapshot is applied afterward and takes precedence.
+- Removed the V14 element-rotation control and rotation editing behavior. Existing intentional CSS decorative rotations in the card artwork remain unchanged.
+- Export cleanup releases temporary canvas memory and object URLs; PNG/JPG project exports wait for project restore, assets, fonts, and pending saves.
+- Service Worker shell cache is V154 and references upgrade-v14.js?v=154. Old app-shell caches are selectively removed; IndexedDB and LocalStorage project data are not cleared.
 
-VALIDATION LIMITS
-- All inline JavaScript blocks and the new persistence module passed Node.js syntax checks.
-- ZIP integrity and required package contents were checked.
-- A real Android PWA relaunch/background test, browser IndexedDB interaction test, pixel comparison of PNG/JPG exports, and physical/PDF print validation were not completed in this environment. Perform these on the deployed HTTPS origin before production sign-off.
+VALIDATION SCOPE
+- JavaScript syntax checks: run against all inline scripts and upgrade-v14.js.
+- Package integrity, required files, project persistence code paths, version references, and absence of a V14 rotation control: statically checked.
+- Full Android PWA lifecycle, physical-device memory/crash behavior, visual pixel-parity of PNG/JPG, and A4/PVC PDF print output still require deployment and testing in Chrome Android / desktop print preview. Do not treat static checks as proof of those end-to-end results.
+
+DEPLOY
+Replace the complete prior release with every file in this ZIP. Open the HTTPS site online once so Service Worker V154 installs, then close and reopen the PWA. Do not clear site data, IndexedDB, or browser storage during deployment.

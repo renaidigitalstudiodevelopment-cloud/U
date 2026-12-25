@@ -1,8 +1,8 @@
 /* RENAI GVTL Identity Studio — release V153.
    Keep every versioned app-shell URL in sync with index.html. */
 const CACHE_PREFIX = 'renai-gvtl-identity-shell-';
-const CACHE_NAME = `${CACHE_PREFIX}v153`;
-const EDITOR_URL = './upgrade-v14.js?v=153';
+const CACHE_NAME = `${CACHE_PREFIX}v154`;
+const EDITOR_URL = './upgrade-v14.js?v=154';
 const APP_FILES = [
   './',
   './index.html',
