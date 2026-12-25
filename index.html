@@ -363,19 +363,7 @@ button:hover{filter:brightness(1.08)}
 #frontCard .digital-globe{overflow:hidden}
 .upload input[type=file]{display:none}
 
-@media print{
- @page{size:85.6mm 53.98mm;margin:0}
- body{background:#fff}
- .app,header,.panel,.preview-top,.note{display:none!important}
- #printRoot{display:block!important}
- .print-page{width:85.6mm;height:53.98mm;page-break-after:always;break-after:page;overflow:hidden}
- .print-page:last-child{page-break-after:auto;break-after:auto}
- .card{width:85.6mm;height:53.98mm;aspect-ratio:auto;border-radius:0;box-shadow:none;padding:3.6%;print-color-adjust:exact;-webkit-print-color-adjust:exact}
- .card:after{inset:2mm;border-radius:0}
- .card-head{height:20%}
- .logo,.logo-fallback{width:9mm;height:9mm}
- .portrait-wrap{max-height:26mm}
-}
+
 
 
 /* FINAL TEMPLATE MATCH: background artwork is the card surface, not an overlay. */
@@ -423,12 +411,7 @@ button:hover{filter:brightness(1.08)}
 #frontCard .front-foot{bottom:3%;font-size:clamp(4px,.65vw,7px)}
 #backCard{padding:3.2%}
 .stage .card{width:min(100%,680px);aspect-ratio:1.79/1}
-@media print{
-  @page{size:85.6mm 47.8mm;margin:0}
-  .print-page{width:85.6mm;height:47.8mm}
-  .card{width:85.6mm;height:47.8mm;aspect-ratio:auto;border-radius:0;box-shadow:none;padding:3.2%;background-color:transparent!important}
-  .card:before,.card:after{display:none!important;content:none!important}
-}
+
 
 
 /* FINAL TIDY PASS: aligned to the RENAI live-preview reference */
@@ -774,11 +757,7 @@ button:hover{filter:brightness(1.08)}
   #frontCard .side-name{right:7%;bottom:14.2%;font-size:clamp(25px,5.5cqw,38px)}
   #frontCard .front-foot{font-size:clamp(4px,.72cqw,6px)}
 }
-@media print{
-  @page{size:85.6mm 53.98mm;margin:0}
-  .print-page{width:85.6mm;height:53.98mm}
-  .card{width:85.6mm;height:53.98mm;aspect-ratio:auto}
-}
+
 
 
 /* V7: integrated supplied artwork, precise PVC ratio, subdued backgrounds */
@@ -825,11 +804,7 @@ button:hover{filter:brightness(1.08)}
   #frontCard .company strong{font-size:clamp(7px,1.7cqw,13px) !important}
   #frontCard .company span{font-size:clamp(4px,.72cqw,6px) !important}
 }
-@media print{
-  @page{size:85.60mm 53.98mm;margin:0}
-  .print-page{width:85.60mm;height:53.98mm}
-  .card{width:85.60mm;height:53.98mm;aspect-ratio:auto}
-}
+
 
 
 /* V8 POLISH: clearer type, calmer artwork, balanced front nameplate and back footer */
@@ -1003,9 +978,7 @@ button:hover{filter:brightness(1.08)}
   #backCard .emblem-slot{width:clamp(34px,8cqw,48px);border-radius:8px}
   #backCard .legal{font-size:clamp(5px,.82cqw,7px) !important}
 }
-@media print{
-  #backCard .back-foot{bottom:4.5% !important}
-}
+
 
 
 /* V9 EXECUTIVE REFINEMENT: legibility, balanced information hierarchy, and back emblem control */
@@ -1185,10 +1158,7 @@ button:hover{filter:brightness(1.08)}
   #backCard .legal{font-size:clamp(6.5px,1.25cqw,9px) !important}
   #backCard .legal strong{font-size:clamp(6.5px,1.3cqw,9.5px) !important}
 }
-@media print{
-  #backCard{display:grid !important;grid-template-rows:19% minmax(0,1fr) 16% !important;gap:1.25% !important}
-  #backCard .back-foot{position:relative !important;inset:auto !important;height:100% !important}
-}
+
 /* Visibility safeguard: the back-card grid must respect the front/back tabs. */
 #backCard.hidden{display:none !important}
 
@@ -1365,7 +1335,7 @@ button:hover{filter:brightness(1.08)}
 <div class="app">
 <header>
  <div class="brand"><div class="brand-mark">RG</div><div><h1>RENAI GVTL</h1><div class="sub">EXECUTIVE IDENTITY STUDIO</div></div></div>
- <div class="status">V10.6 PRIVACY-FIRST STUDIO · PVC 85.60 × 53.98 MM</div>
+ <div class="status">V10.7 PRINT FIX · PRIVACY-FIRST STUDIO · PVC 85.60 × 53.98 MM</div>
 </header>
 <div class="layout">
 <aside class="panel">
@@ -1688,7 +1658,7 @@ update();
 </script>
 
 <script>
-/* RENAI GVTL Identity Studio V10.6 — privacy-first blank template and device data reset */
+/* RENAI GVTL Identity Studio V10.7 — print-fixed privacy-first blank template and device data reset */
 (()=>{
  const $=id=>document.getElementById(id);
  const storeKey='renai-gvtl-identity-studio-v106';
@@ -1759,7 +1729,7 @@ update();
 .signature-editor{border-color:rgba(var(--user-accent-rgb),.65)!important}
 .color-presets .gold,.color-presets .blue,.color-presets .green,.color-presets .cyan,.color-presets .purple,.color-presets .red,.color-presets .silver{border-color:var(--user-accent)!important}
 #frontCard [contenteditable="true"]:focus,#backCard [contenteditable="true"]:focus{outline-color:var(--user-accent)!important}
-@media print{#signaturePad{background-image:linear-gradient(to bottom,transparent calc(100% - 17px),rgba(var(--user-accent-rgb),.85) calc(100% - 17px),rgba(var(--user-accent-rgb),.85) calc(100% - 16px),transparent calc(100% - 16px))!important}}
+
 </style>
 
 <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden"><filter id="renaiSignatureTint"><feFlood flood-color="var(--user-accent)" result="tint"/><feComposite in="tint" in2="SourceAlpha" operator="in"/></filter></svg>
@@ -1818,11 +1788,95 @@ update();
 #frontCard .side-name{font-size:clamp(16px,3.4vw,34px)}
 #installApp[hidden]{display:none!important}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.preview{order:-1}.app{padding:18px 12px 32px}.stage{padding:18px 8px;min-height:0}.panel{padding:16px}}
-@media print{
- @page{size:85.6mm 53.98mm;margin:0}
- #printRoot{display:block!important}
- .print-page{width:85.6mm!important;height:53.98mm!important;page-break-after:always;break-after:page;overflow:hidden}
- .print-page:last-child{page-break-after:auto;break-after:auto}
- .print-page .card{width:85.6mm!important;height:53.98mm!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important}
+
+
+
+/* =========================================================
+   V10.7 — SINGLE SOURCE OF TRUTH FOR PVC PRINT OUTPUT
+   Standard CR80 card: 85.60 × 53.98 mm (1.586:1)
+   ========================================================= */
+@media print {
+  @page {
+    size: 85.60mm 53.98mm;
+    margin: 0;
+  }
+
+  html, body {
+    width: 85.60mm !important;
+    min-width: 85.60mm !important;
+    max-width: 85.60mm !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    overflow: visible !important;
+  }
+
+  body > :not(#printRoot) {
+    display: none !important;
+  }
+
+  #printRoot {
+    display: block !important;
+    position: static !important;
+    width: 85.60mm !important;
+    min-width: 85.60mm !important;
+    max-width: 85.60mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+
+  #printRoot .print-page {
+    display: block !important;
+    position: relative !important;
+    box-sizing: border-box !important;
+    width: 85.60mm !important;
+    min-width: 85.60mm !important;
+    max-width: 85.60mm !important;
+    height: 53.98mm !important;
+    min-height: 53.98mm !important;
+    max-height: 53.98mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid-page !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    background: #050607 !important;
+  }
+
+  #printRoot .print-page:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  #printRoot .print-page > .card {
+    display: block !important;
+    position: relative !important;
+    box-sizing: border-box !important;
+    width: 85.60mm !important;
+    min-width: 85.60mm !important;
+    max-width: 85.60mm !important;
+    height: 53.98mm !important;
+    min-height: 53.98mm !important;
+    max-height: 53.98mm !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    aspect-ratio: auto !important;
+    transform: none !important;
+    overflow: hidden !important;
+    box-shadow: none !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+
+  #printRoot .print-page > .card * {
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
 }
 </style>

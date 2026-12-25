@@ -1,8 +1,16 @@
-# RENAI GVTL Identity Studio V10.6 — Privacy-First
+# RENAI GVTL Identity Studio V10.7 — Privacy-First + Print Fix
 
 A GitHub Pages-ready, installable PWA for designing and printing customizable identity cards.
 
-## What's new in V10.6
+## What's new in V10.7
+
+- Replaced conflicting print rules with one authoritative print stylesheet.
+- Removed the obsolete 85.60 × 47.8 mm print override.
+- Both front and back now target the standard CR80 size: 85.60 × 53.98 mm, one card per PDF page.
+- Isolated print output from the editor layout to prevent editor spacing and responsive widths from affecting print scale.
+- Updated the service-worker cache name so installed PWAs fetch the corrected print stylesheet.
+
+## Retained from V10.6
 
 - All personal and company identity fields start blank. No CEO/founder sample name, birth date, phone, email, address, company name, ID number, status, validity dates, signature text, or side-name is prefilled.
 - Added editable company identity fields: company/organization name, tagline, footer/department description, card series, and return note.
@@ -11,7 +19,7 @@ A GitHub Pages-ready, installable PWA for designing and printing customizable id
 - Legacy V10.4/V10.5 local identity keys and the old V10.4 uploaded-assets database are removed when V10.6 starts.
 - Added **HAPUS SEMUA DATA DI PERANGKAT**. It asks for confirmation, clears the V10.6 identity record and uploaded assets in IndexedDB, removes legacy records, then reloads the blank studio.
 - Existing card artwork, front/back background upload, unified accent controls, role library, digital signature pad, PDF print flow, and PWA shell are retained.
-- Service worker cache name bumped to V10.6 to prevent stale app-shell files after deployment.
+- Service worker cache name updated for V10.7 so installed PWAs fetch the corrected print stylesheet.
 
 ## Deploy to GitHub Pages
 
@@ -29,7 +37,7 @@ A GitHub Pages-ready, installable PWA for designing and printing customizable id
 
 ## Print
 
-The print layout targets 85.60 × 53.98 mm. Use the browser's print dialog and select **Save as PDF** or a suitable printer. Check scaling, margins, and front/back alignment with a test print before PVC production.
+The print layout targets 85.60 × 53.98 mm (CR80). Use the browser's print dialog and select **Save as PDF** or a suitable printer. In the print dialog, use the custom/card page size if offered, set margins to None/0, and set scale to 100% (Actual size). Disable browser headers/footers. If Android Chrome offers only a standard sheet size, do not choose A9 as a substitute for the PVC dimensions; export using the custom CSS page size or use desktop Chrome for the most reliable physical-size PDF. Check front/back alignment with a test print before PVC production.
 
 ## Important
 
