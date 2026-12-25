@@ -1,4 +1,4 @@
-# RENAI GVTL Executive Identity Studio V10.4
+# RENAI GVTL Executive Identity Studio V10.5
 
 Web-based editor for CEO, CTO and custom executive identity cards.
 
@@ -23,6 +23,14 @@ Web-based editor for CEO, CTO and custom executive identity cards.
 ## Notes
 - PWA installation and service workers require HTTPS (GitHub Pages provides HTTPS).
 - The QR library is loaded from its existing CDN. Open the app online once so the browser can cache the script before using QR generation offline.
-- Text and form data are saved in local browser storage; uploaded images/backgrounds are not guaranteed to persist after browser data is cleared. Keep source image files available.
+- Text and form data are saved in local browser storage. Uploaded design images/backgrounds are stored in the app’s IndexedDB store when the browser permits it; clearing site data will remove locally stored assets, so keep source image files available.
 - A generated/drawn signature is a visual signature mark, not a cryptographic digital certificate or identity verification.
 - Before mass production, test print alignment, bleed/safe area, QR readability and actual PVC output.
+
+
+## V10.5 — Unified Accent & Full Company Roles
+- Added a broad company-wide role library: board, executive, director, management, specialist, technical, administration, operations, and support positions. Custom roles remain available.
+- Role selection updates the card title, ID prefix, and small role stamp.
+- Unified the selected accent across CSS-based text, profile frames, seals, signature text/underline, borders, card details, and decorative map lines. Background artwork that is baked into uploaded images remains unchanged.
+- Kept the digital signature writing baseline visible at all times; the pen stroke follows the selected accent color.
+- Migrates saved form/text state from V10.4 where available.

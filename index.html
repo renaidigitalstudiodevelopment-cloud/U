@@ -7,7 +7,7 @@
 <meta name="description" content="RENAI GVTL Executive Identity Studio — editor kartu identitas dan cetak PDF.">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
-<title>RENAI GVTL | Executive Identity Studio V10.4 Editable PWA</title>
+<title>RENAI GVTL | Executive Identity Studio V10.5 Unified Accent & Full Roles PWA</title>
 <style>
 :root{
   --ink:#171819; --ink2:#242526; --gold:#c4a879; --gold2:#e3d0ad;
@@ -1387,7 +1387,24 @@ button:hover{filter:brightness(1.08)}
 
  <div class="field"><label>Nama besar di ujung kartu</label><input id="sideNameInput" type="text" value="RENO" maxlength="24"></div>
  <div class="field"><label>Teks tanda tangan (jika tidak memakai gambar)</label><input id="signatureTextInput" type="text" value="Reno" maxlength="32"></div>
- <div class="field"><label>Template jabatan</label><select id="rolePreset"><option value="custom">Custom / lainnya</option><option value="ceo">CEO — Chief Executive Officer</option><option value="cto">CTO — Chief Technology Officer</option></select></div>
+ <div class="field"><label>Jabatan / struktur organisasi</label><select id="rolePreset">
+<option value="custom">Custom / tulis jabatan sendiri</option>
+<optgroup label="Board & Executive Leadership">
+<option value="chairman|Chairman of the Board|CHAIR">Chairman of the Board</option><option value="vice-chairman|Vice Chairman of the Board|VCHAIR">Vice Chairman of the Board</option><option value="commissioner|Commissioner|COMM">Commissioner</option><option value="president-commissioner|President Commissioner|PCOMM">President Commissioner</option><option value="ceo|Chief Executive Officer|CEO">CEO — Chief Executive Officer</option><option value="president|President|PRES">President</option><option value="vice-president|Vice President|VP">Vice President</option><option value="coo|Chief Operating Officer|COO">COO — Chief Operating Officer</option><option value="cfo|Chief Financial Officer|CFO">CFO — Chief Financial Officer</option><option value="cto|Chief Technology Officer|CTO">CTO — Chief Technology Officer</option><option value="cio|Chief Information Officer|CIO">CIO — Chief Information Officer</option><option value="cmo|Chief Marketing Officer|CMO">CMO — Chief Marketing Officer</option><option value="chro|Chief Human Resources Officer|CHRO">CHRO — Chief Human Resources Officer</option><option value="cpo|Chief Product Officer|CPO">CPO — Chief Product Officer</option><option value="ciso|Chief Information Security Officer|CISO">CISO — Chief Information Security Officer</option><option value="cso|Chief Strategy Officer|CSO">CSO — Chief Strategy Officer</option><option value="clo|Chief Legal Officer|CLO">CLO — Chief Legal Officer</option><option value="cdo|Chief Data Officer|CDO">CDO — Chief Data Officer</option><option value="cro|Chief Research Officer|CRO">CRO — Chief Research Officer</option><option value="founder|Founder|FND">Founder</option><option value="co-founder|Co-Founder|COFND">Co-Founder</option><option value="managing-director|Managing Director|MD">Managing Director</option><option value="executive-director|Executive Director|ED">Executive Director</option>
+</optgroup>
+<optgroup label="Directors & Department Heads">
+<option value="director|Director|DIR">Director</option><option value="technical-director|Technical Director|TDIR">Technical Director</option><option value="finance-director|Finance Director|FDIR">Finance Director</option><option value="operations-director|Operations Director|ODIR">Operations Director</option><option value="hr-director|Human Resources Director|HRDIR">Human Resources Director</option><option value="it-director|IT Director|ITDIR">IT Director</option><option value="research-director|Research Director|RDIR">Research Director</option><option value="general-manager|General Manager|GM">General Manager</option><option value="deputy-general-manager|Deputy General Manager|DGM">Deputy General Manager</option><option value="head-of-department|Head of Department|HOD">Head of Department</option><option value="department-head|Department Head|DH">Department Head</option><option value="branch-manager|Branch Manager|BM">Branch Manager</option><option value="project-director|Project Director|PDIR">Project Director</option><option value="program-director|Program Director|PRDIR">Program Director</option>
+</optgroup>
+<optgroup label="Managers & Supervisors">
+<option value="senior-manager|Senior Manager|SM">Senior Manager</option><option value="manager|Manager|MGR">Manager</option><option value="assistant-manager|Assistant Manager|AM">Assistant Manager</option><option value="project-manager|Project Manager|PM">Project Manager</option><option value="product-manager|Product Manager|PDM">Product Manager</option><option value="engineering-manager|Engineering Manager|EM">Engineering Manager</option><option value="research-manager|Research Manager|RM">Research Manager</option><option value="team-leader|Team Leader|TL">Team Leader</option><option value="supervisor|Supervisor|SUP">Supervisor</option><option value="coordinator|Coordinator|COORD">Coordinator</option><option value="shift-leader|Shift Leader|SL">Shift Leader</option>
+</optgroup>
+<optgroup label="Professional, Technical & Specialist">
+<option value="principal-researcher|Principal Researcher|PR">Principal Researcher</option><option value="researcher|Researcher|RES">Researcher</option><option value="senior-engineer|Senior Engineer|SENG">Senior Engineer</option><option value="engineer|Engineer|ENG">Engineer</option><option value="software-architect|Software Architect|SWA">Software Architect</option><option value="software-developer|Software Developer|DEV">Software Developer</option><option value="ai-engineer|AI Engineer|AIENG">AI Engineer</option><option value="data-scientist|Data Scientist|DS">Data Scientist</option><option value="data-analyst|Data Analyst|DA">Data Analyst</option><option value="cybersecurity-specialist|Cybersecurity Specialist|CYBER">Cybersecurity Specialist</option><option value="system-administrator|System Administrator|SYSADMIN">System Administrator</option><option value="network-engineer|Network Engineer|NETENG">Network Engineer</option><option value="ui-ux-designer|UI/UX Designer|UX">UI/UX Designer</option><option value="product-designer|Product Designer|PD">Product Designer</option><option value="business-analyst|Business Analyst|BA">Business Analyst</option><option value="legal-counsel|Legal Counsel|LEGAL">Legal Counsel</option><option value="accountant|Accountant|ACC">Accountant</option><option value="hr-specialist|HR Specialist|HR">HR Specialist</option><option value="marketing-specialist|Marketing Specialist|MKT">Marketing Specialist</option><option value="communications-specialist|Communications Specialist|COMMS">Communications Specialist</option><option value="quality-assurance|Quality Assurance Specialist|QA">Quality Assurance Specialist</option><option value="technical-writer|Technical Writer|TW">Technical Writer</option>
+</optgroup>
+<optgroup label="Administration & Operations">
+<option value="administrator|Administrator|ADMIN">Administrator</option><option value="executive-assistant|Executive Assistant|EA">Executive Assistant</option><option value="personal-assistant|Personal Assistant|PA">Personal Assistant</option><option value="office-manager|Office Manager|OFFMGR">Office Manager</option><option value="operations-officer|Operations Officer|OPS">Operations Officer</option><option value="finance-officer|Finance Officer|FIN">Finance Officer</option><option value="hr-officer|HR Officer|HRO">HR Officer</option><option value="legal-officer|Legal Officer|LO">Legal Officer</option><option value="procurement-officer|Procurement Officer|PROC">Procurement Officer</option><option value="customer-support|Customer Support Officer|CS">Customer Support Officer</option><option value="public-relations|Public Relations Officer|PR">Public Relations Officer</option><option value="staff|Staff Member|STAFF">Staff Member</option><option value="officer|Officer|OFF">Officer</option><option value="associate|Associate|ASC">Associate</option><option value="intern|Intern|INT">Intern</option><option value="trainee|Trainee|TRN">Trainee</option>
+</optgroup>
+</select><p class="hint">Pilih jabatan dari struktur organisasi atau gunakan Custom untuk memasukkan jabatan khusus.</p></div>
  <h2 style="margin-top:20px">Digital signature</h2>
  <div class="signature-editor"><canvas id="signaturePad" width="720" height="180" aria-label="Area gambar tanda tangan"></canvas><div class="signature-actions"><button id="clearSignature" class="secondary" type="button">HAPUS TANDA TANGAN</button><span class="hint">Gambar dengan jari atau mouse.</span></div></div>
  <h2 style="margin-top:20px">Accent color</h2>
@@ -1443,7 +1460,7 @@ button:hover{filter:brightness(1.08)}
       <span class="birth-meta"><b>TANGGAL LAHIR</b><span id="frontBirthDate">28 Mei 2009</span></span>
       <span><b>STATUS</b><span id="frontStatus">FOUNDATION STAGE</span></span>
      </div>
-     <div class="front-signature"><div><span class="signature-label">TYPED SIGNATURE</span><img id="signatureImage" class="signature-img hidden" alt="Tanda tangan pemegang kartu"><span id="signaturePlaceholder" class="signature-placeholder">Reno</span></div><div class="executive-stamp">FOUNDER<br><strong>CEO</strong><small>RENAI GVTL</small></div></div>
+     <div class="front-signature"><div><span class="signature-label">TYPED SIGNATURE</span><img id="signatureImage" class="signature-img hidden" alt="Tanda tangan pemegang kartu"><span id="signaturePlaceholder" class="signature-placeholder">Reno</span></div><div class="executive-stamp" id="executiveStamp"><span id="stampLine1">FOUNDER</span><strong id="stampRole">CEO</strong><small>RENAI GVTL</small></div></div>
     </div>
    </div>
    <div class="side-name" id="sideName" aria-label="Nama tampilan di ujung kartu">RENO</div>
@@ -1656,20 +1673,20 @@ update();
 </script>
 
 <script>
-/* RENAI GVTL Identity Studio V10.4 — editable text, signatures, profiles, accent and PWA */
+/* RENAI GVTL Identity Studio V10.5 — full role library, unified accent, signature baseline and PWA */
 (()=>{
  const $=id=>document.getElementById(id);
- const storeKey='renai-gvtl-identity-studio-v104';
+ const storeKey='renai-gvtl-identity-studio-v105';
  const inputIds=['nameInput','nicknameInput','roleInput','idInput','personalPhone','personalEmail','companyPhone','companyEmail','addressInput','statusInput','birthDateInput','startDate','endDate','urlInput','sideNameInput','signatureTextInput'];
  const reverseTargets={frontName:'nameInput',frontNickname:'nicknameInput',frontRole:'roleInput',frontId:'idInput',backId:'idInput',frontPhone:'personalPhone',backPersonalPhone:'personalPhone',backCompanyPhone:'companyPhone',backPersonalEmail:'personalEmail',backCompanyEmail:'companyEmail',backAddress:'addressInput',frontStatus:'statusInput',backStatus:'statusInput',frontBirthDate:'birthDateInput',sideName:'sideNameInput',signaturePlaceholder:'signatureTextInput'};
  let restoring=false;
- function readState(){try{return JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(e){return {}}}
+ function readState(){try{const current=localStorage.getItem(storeKey);if(current)return JSON.parse(current);return JSON.parse(localStorage.getItem('renai-gvtl-identity-studio-v104')||'{}')}catch(e){return {}}}
  function persist(){if(restoring)return;const state={inputs:{},texts:{},accent:$('accentColor')?.value||'#c4a879'};inputIds.forEach(id=>{if($(id))state.inputs[id]=$(id).value});document.querySelectorAll('#frontCard [data-card-editable],#backCard [data-card-editable]').forEach(el=>{if(el.id)state.texts[el.id]=el.innerHTML});try{localStorage.setItem(storeKey,JSON.stringify(state))}catch(e){/* Storage quota: text editing remains available for this session. */}}
- function applyAccent(hex){if(!/^#[0-9a-f]{6}$/i.test(hex))return;const n=parseInt(hex.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;document.documentElement.style.setProperty('--user-accent',hex);document.documentElement.style.setProperty('--user-accent-rgb',`${r},${g},${b}`);document.documentElement.style.setProperty('--gold',hex);document.documentElement.style.setProperty('--gold2',hex);document.documentElement.style.setProperty('--line',`rgba(${r},${g},${b},.55)`);if($('accentColor'))$('accentColor').value=hex;persist()}
+ function applyAccent(hex){if(!/^#[0-9a-f]{6}$/i.test(hex))return;const n=parseInt(hex.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;document.documentElement.style.setProperty('--user-accent',hex);document.documentElement.style.setProperty('--user-accent-rgb',`${r},${g},${b}`);document.documentElement.style.setProperty('--gold',hex);document.documentElement.style.setProperty('--gold2',hex);document.documentElement.style.setProperty('--line',`rgba(${r},${g},${b},.62)`);document.documentElement.style.setProperty('--signature-ink',hex);document.documentElement.style.setProperty('--signature-pad-bg',((r*299+g*587+b*114)/1000)>155?'#f3f1ec':'#090b0d');if(window.renaiSignatureContext)window.renaiSignatureContext.strokeStyle=hex;if($('accentColor'))$('accentColor').value=hex;persist()}
  function makeEditable(){document.querySelectorAll('#frontCard *,#backCard *').forEach(el=>{if(['IMG','SVG','PATH','G','CANVAS','STYLE','SCRIPT'].includes(el.tagName))return;const direct=[...el.childNodes].some(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());if(direct){el.setAttribute('contenteditable','true');el.setAttribute('spellcheck','false');el.dataset.cardEditable='1';}})}
  function applySaved(){const state=readState();restoring=true;Object.entries(state.inputs||{}).forEach(([id,v])=>{if($(id))$(id).value=v});if(typeof update==='function')update();Object.entries(state.texts||{}).forEach(([id,v])=>{if($(id))$(id).innerHTML=v});if(state.accent)applyAccent(state.accent);restoring=false;}
  // Role templates keep the layout reusable for CEO, CTO and custom positions.
- $('rolePreset')?.addEventListener('change',e=>{const p=e.target.value;if(p==='ceo'){$('roleInput').value='Founder & Chief Executive Officer';$('idInput').value='RENAI-CEO-001'}else if(p==='cto'){$('roleInput').value='Chief Technology Officer';$('idInput').value='RENAI-CTO-001'}if(typeof update==='function')update();persist()});
+ $('rolePreset')?.addEventListener('change',e=>{const raw=e.target.value;if(raw==='custom')return;const parts=raw.split('|');const title=parts[1]||'';const code=parts[2]||'ID';$('roleInput').value=title;$('idInput').value='RENAI-'+code+'-001';const stamp=$('stampRole');if(stamp)stamp.textContent=code.length>7?code.slice(0,7):code;const line=$('stampLine1');if(line)line.textContent=parts[0]==='founder'?'FOUNDER':'IDENTITY';if(typeof update==='function')update();persist()});
  $('sideNameInput')?.addEventListener('input',()=>{if($('sideName'))$('sideName').textContent=$('sideNameInput').value.toUpperCase();persist()});
  $('signatureTextInput')?.addEventListener('input',()=>{if($('signaturePlaceholder'))$('signaturePlaceholder').textContent=$('signatureTextInput').value;persist()});
  $('accentColor')?.addEventListener('input',e=>applyAccent(e.target.value));
@@ -1678,7 +1695,7 @@ update();
  document.addEventListener('blur',e=>{if(e.target.matches?.('#frontCard [contenteditable="true"],#backCard [contenteditable="true"]'))persist()},true);
  // Digital signature pad (finger or mouse); the drawn result is applied as a transparent PNG.
  const pad=$('signaturePad'),ctx=pad?.getContext('2d');let drawing=false,hasInk=false;
- if(ctx){ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#e6cf9e';const point=e=>{const r=pad.getBoundingClientRect();return{x:(e.clientX-r.left)*pad.width/r.width,y:(e.clientY-r.top)*pad.height/r.height}};pad.addEventListener('pointerdown',e=>{drawing=true;pad.setPointerCapture(e.pointerId);const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});pad.addEventListener('pointermove',e=>{if(!drawing)return;const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke();hasInk=true});const finish=()=>{if(!drawing)return;drawing=false;if(hasInk){const img=$('signatureImage');img.src=pad.toDataURL('image/png');img.classList.remove('hidden');$('signaturePlaceholder').classList.add('hidden');}};pad.addEventListener('pointerup',finish);pad.addEventListener('pointercancel',finish);}
+ if(ctx){window.renaiSignatureContext=ctx;ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=$('accentColor')?.value||'#c4a879';const point=e=>{const r=pad.getBoundingClientRect();return{x:(e.clientX-r.left)*pad.width/r.width,y:(e.clientY-r.top)*pad.height/r.height}};pad.addEventListener('pointerdown',e=>{drawing=true;pad.setPointerCapture(e.pointerId);const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y)});pad.addEventListener('pointermove',e=>{if(!drawing)return;const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke();hasInk=true});const finish=()=>{if(!drawing)return;drawing=false;if(hasInk){const img=$('signatureImage');img.src=pad.toDataURL('image/png');img.classList.remove('hidden');$('signaturePlaceholder').classList.add('hidden');}};pad.addEventListener('pointerup',finish);pad.addEventListener('pointercancel',finish);}
  $('clearSignature')?.addEventListener('click',()=>{if(ctx)ctx.clearRect(0,0,pad.width,pad.height);hasInk=false;$('signatureImage').removeAttribute('src');$('signatureImage').classList.add('hidden');$('signaturePlaceholder').classList.remove('hidden');$('signaturePlaceholder').textContent=$('signatureTextInput').value;persist()});
  // Any uploaded/drawn signature remains visible in print clones because it is an image element.
  // Direct text editing is intentionally limited to text nodes; card geometry remains fixed.
@@ -1707,6 +1724,9 @@ update();
 })();
 </script>
 
+
+
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden"><filter id="renaiSignatureTint"><feFlood flood-color="var(--user-accent)" result="tint"/><feComposite in="tint" in2="SourceAlpha" operator="in"/></filter></svg>
 </body>
 </html>
 
@@ -1738,3 +1758,26 @@ update();
  .print-page .card{width:85.6mm!important;height:53.98mm!important;aspect-ratio:auto!important;border-radius:0!important;box-shadow:none!important}
 }
 </style>
+
+<style id="v105-unified-accent-and-signature">
+:root{--user-accent:#c4a879;--user-accent-rgb:196,168,121;--signature-ink:var(--user-accent)}
+/* One selected accent controls every CSS-based decorative accent on both card faces. */
+#frontCard,#backCard{border-color:rgba(var(--user-accent-rgb),.9)!important}
+#frontCard:after,#backCard:after{border-color:rgba(var(--user-accent-rgb),.48)!important}
+#frontCard:before{background:linear-gradient(125deg,transparent 0 67%,rgba(var(--user-accent-rgb),.12) 67.2%,transparent 67.6%),radial-gradient(ellipse at 8% 100%,rgba(var(--user-accent-rgb),.12),transparent 38%)!important}
+#frontCard .portrait-wrap,#frontCard .portrait-frame,#frontCard .photo-frame{border-color:var(--user-accent)!important;box-shadow:0 0 0 1px rgba(var(--user-accent-rgb),.28),0 0 14px rgba(var(--user-accent-rgb),.18)!important}
+#frontCard .seal,#frontCard .seal-fallback,#frontCard .seal-wrap{border-color:var(--user-accent)!important}
+#frontCard .executive-stamp,#frontCard .card-code,#backCard .card-code,#backCard .qr-box,#backCard .emblem-slot{border-color:var(--user-accent)!important}
+#frontCard .rule,#frontCard .front-meta>span,#frontCard .front-foot,#frontCard .vertical-mark,#backCard .back-head,#backCard .detail,#backCard .back-foot,#backCard .legal{border-color:rgba(var(--user-accent-rgb),.7)!important}
+#frontCard .side-name,#frontCard .company strong,#frontCard .eyebrow,#frontCard .role,#frontCard .meta b,#frontCard .signature-label,#frontCard .executive-stamp,#frontCard .front-foot,#frontCard .card-code,#backCard .back-title,#backCard .detail label,#backCard .qr-caption,#backCard .legal strong,#backCard .card-code{color:var(--user-accent)!important}
+#frontCard .signature-placeholder{border-bottom-color:var(--user-accent)!important;color:var(--user-accent)!important;text-shadow:0 1px 5px rgba(var(--user-accent-rgb),.35)!important}
+#frontCard .signature-img{filter:url(#renaiSignatureTint)!important;opacity:1;background:none!important;mix-blend-mode:normal!important}
+#backCard .back-world-map g{fill:var(--user-accent)!important}
+#backCard .back-world-map g[fill="none"]{stroke:var(--user-accent)!important}
+#signaturePad{border:1px solid var(--user-accent)!important;background-color:var(--signature-pad-bg,#090b0d)!important;background-image:linear-gradient(to bottom,transparent calc(100% - 17px),rgba(var(--user-accent-rgb),.85) calc(100% - 17px),rgba(var(--user-accent-rgb),.85) calc(100% - 16px),transparent calc(100% - 16px))!important;box-shadow:inset 0 0 0 1px rgba(var(--user-accent-rgb),.12),0 0 10px rgba(var(--user-accent-rgb),.08)}
+.signature-editor{border-color:rgba(var(--user-accent-rgb),.65)!important}
+.color-presets .gold,.color-presets .blue,.color-presets .green,.color-presets .cyan,.color-presets .purple,.color-presets .red,.color-presets .silver{border-color:var(--user-accent)!important}
+#frontCard [contenteditable="true"]:focus,#backCard [contenteditable="true"]:focus{outline-color:var(--user-accent)!important}
+@media print{#signaturePad{background-image:linear-gradient(to bottom,transparent calc(100% - 17px),rgba(var(--user-accent-rgb),.85) calc(100% - 17px),rgba(var(--user-accent-rgb),.85) calc(100% - 16px),transparent calc(100% - 16px))!important}}
+</style>
+
