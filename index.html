@@ -13,7 +13,7 @@
 <link href="./manifest.webmanifest" rel="manifest"/>
 <link href="./icons/icon-192.png" rel="apple-touch-icon" sizes="192x192"/>
 <link href="./icons/icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
-<title>RENAI GVTL Digital Identity Studio | V13.0 Android Editor</title>
+<title>RENAI GVTL Digital Identity Studio | V153 Persistence Repair</title>
 <style>
 :root{
   --ink:#171819; --ink2:#242526; --gold:#c4a879; --gold2:#e3d0ad;
@@ -2627,7 +2627,7 @@ update();
 @media(orientation:landscape) and (max-height:600px){.renai-object-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.renai-object-btn{min-height:52px}}
 </style>
 
-<script src="./upgrade-v14.js?v=149"></script>
+<script src="./upgrade-v14.js?v=153"></script>
 
 <style id="renai-v151-project-print-fixes">
 .project-list{display:grid;gap:10px;margin:12px 0}.project-card{border:1px solid #555b63;border-radius:12px;padding:12px;background:rgba(255,255,255,.035)}.project-card strong{display:block;margin-bottom:5px}.project-card .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.project-card button{flex:1;min-width:100px}.editor-nav{grid-template-columns:repeat(3,minmax(0,1fr))!important}
@@ -2682,5 +2682,188 @@ update();
 })();
 </script>
 
-</body>
+<script id="renai-v153-persistence-repair">
+(()=> {
+ 'use strict';
+ if(window.__RENAI_V153_PERSISTENCE__) return;
+ window.__RENAI_V153_PERSISTENCE__=true;
+ const $=id=>document.getElementById(id);
+ const DB='renai-gvtl-projects-v151', STORE='projects', ACTIVE='renai-active-project-v151';
+ const LAYOUT='renai-v132-object-transform', TYPO='renai-v133-typography';
+ const form=$('projectStatus');
+ let active=(()=>{try{return localStorage.getItem(ACTIVE)||null}catch(_){return null}})();
+ let timer=0, busy=Promise.resolve(), restoring=true, dirty=false, lastError='';
+ const status=t=>{if(form)form.textContent=t;};
+ const openDB=()=>new Promise((resolve,reject)=>{
+  const req=indexedDB.open(DB,1);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE,{keyPath:'id'});};
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });
+ const request=(mode,fn)=>openDB().then(db=>new Promise((resolve,reject)=>{
+  const tx=db.transaction(STORE,mode),os=tx.objectStore(STORE);let result;
+  try{result=fn(os)}catch(e){db.close();reject(e);return}
+  tx.oncomplete=()=>{db.close();resolve(result&&result.result!==undefined?result.result:undefined)};
+  tx.onerror=()=>{const e=tx.error;db.close();reject(e)};
+  tx.onabort=()=>{const e=tx.error;db.close();reject(e||new Error('Transaksi dibatalkan'))};
+ }));
+ const get=id=>openDB().then(db=>new Promise((resolve,reject)=>{
+  const tx=db.transaction(STORE,'readonly'),q=tx.objectStore(STORE).get(id);
+  q.onsuccess=()=>resolve(q.result||null);q.onerror=()=>reject(q.error);
+  tx.oncomplete=()=>db.close();tx.onerror=()=>{db.close();reject(tx.error)};
+ }));
+ const put=record=>request('readwrite',os=>os.put(record));
+ const all=()=>openDB().then(db=>new Promise((resolve,reject)=>{
+  const q=db.transaction(STORE,'readonly').objectStore(STORE).getAll();
+  q.onsuccess=()=>resolve(q.result||[]);q.onerror=()=>reject(q.error);
+  q.transaction.oncomplete=()=>db.close();q.transaction.onerror=()=>{db.close();reject(q.transaction.error)};
+ }));
+ const toDataURL=async src=>{
+  if(!src)return '';
+  if(/^data:|^blob:/.test(src)){
+   if(src.startsWith('data:'))return src;
+   try{const r=await fetch(src);const blob=await r.blob();return await new Promise((ok,bad)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=bad;fr.readAsDataURL(blob)})}catch(_){return ''}
+  }
+  try{const r=await fetch(src,{mode:'cors'});if(!r.ok)return '';const b=await r.blob();return await new Promise(ok=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=()=>ok('');fr.readAsDataURL(b)})}catch(_){return ''}
+ };
+ const snapshot=async()=>{
+  if(window.renaiAssetsReady)await window.renaiAssetsReady;
+  const controls={};
+  document.querySelectorAll('input[id],textarea[id],select[id]').forEach(el=>{
+   if(el.type==='file'||el.type==='button'||el.type==='submit')return;
+   controls[el.id]={value:el.value,checked:!!el.checked,type:el.type};
+  });
+  const texts={};
+  document.querySelectorAll('#frontCard [data-card-editable],#backCard [data-card-editable]').forEach(el=>{if(el.id)texts[el.id]=el.innerHTML});
+  const images={},backgrounds={},canvases={};
+  for(const side of ['frontCard','backCard']){
+   const root=$(side);if(!root)continue;
+   for(const img of root.querySelectorAll('img[id]'))if(img.id&&img.src)images[img.id]=await toDataURL(img.src);
+   for(const el of [root,...root.querySelectorAll('[id]')]){
+    if(!el.id)continue;
+    const bg=getComputedStyle(el).backgroundImage;
+    if(bg&&bg!=='none'){
+     const m=bg.match(/url\(["']?(.*?)["']?\)/);
+     if(m){const data=await toDataURL(m[1]);if(data)backgrounds[el.id]=data}
+    }
+   }
+   for(const c of root.querySelectorAll('canvas[id]'))try{canvases[c.id]=c.toDataURL('image/png')}catch(_){}
+  }
+  const ranges={};document.querySelectorAll('.editor-page input[type=range][id]').forEach(el=>ranges[el.id]=el.value);
+  const local={};
+  [LAYOUT,TYPO,'renai-v133-typography'].forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)local[k]=v}catch(_){}});
+  return {schema:2,controls,texts,images,backgrounds,canvases,ranges,local,
+   signature:$('signaturePad')?.toDataURL('image/png')||'',accent:$('accentColor')?.value||'',savedAt:Date.now()};
+ };
+ const restore=async data=>{
+  if(!data)return;
+  const controls=data.controls||{};
+  Object.entries(controls).forEach(([id,v])=>{
+   const el=$(id);if(!el||!v)return;
+   if(v.type==='checkbox'||v.type==='radio')el.checked=!!v.checked;
+   else if(v.value!==undefined)el.value=v.value;
+  });
+  Object.entries(data.inputs||{}).forEach(([id,v])=>{const el=$(id);if(el&&v!==undefined)el.value=v});
+  Object.entries(data.images||{}).forEach(([id,src])=>{const el=$(id);if(el&&src)el.src=src});
+  Object.entries(data.backgrounds||{}).forEach(([id,src])=>{const el=$(id);if(el&&src)el.style.backgroundImage='url("'+src+'")'});
+  Object.entries(data.texts||{}).forEach(([id,value])=>{const el=$(id);if(el)el.innerHTML=value});
+  Object.entries(data.local||{}).forEach(([k,v])=>{try{localStorage.setItem(k,v)}catch(_){}});
+  if(data.layout)try{localStorage.setItem(LAYOUT,JSON.stringify(data.layout))}catch(_){}
+  if(data.accent&&$('accentColor'))$('accentColor').value=data.accent;
+  Object.entries(data.ranges||{}).forEach(([id,v])=>{const el=$(id);if(el)el.value=v});
+  Object.entries(data.canvases||{}).forEach(([id,src])=>{
+   const canvas=$(id);if(!canvas)return;const im=new Image();im.onload=()=>{const ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(im,0,0,canvas.width,canvas.height)};im.src=src;
+  });
+  if(data.signature&&$('signaturePad')){
+   await new Promise(resolve=>{const im=new Image();im.onload=()=>{const c=$('signaturePad'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);resolve()};im.onerror=resolve;im.src=data.signature});
+  }
+  // Replay events only after all raw values have been restored.
+  document.querySelectorAll('input[id],textarea[id],select[id]').forEach(el=>{
+   if(el.type!=='file')el.dispatchEvent(new Event('input',{bubbles:true}));
+   el.dispatchEvent(new Event('change',{bubbles:true}));
+  });
+  if(typeof window.update==='function')window.update();
+  // Apply the persisted per-object transforms after editor initialization.
+  let layout={};try{layout=JSON.parse(localStorage.getItem(LAYOUT)||'{}')||{}}catch(_){}
+  const map={
+   identity:'#frontCard .identity',phone:'#frontCard #frontPhone','birth-date':'#frontCard #frontBirthDate','front-status':'#frontCard #frontStatus','back-status':'#backCard #backStatus',
+   'back-phone-personal':'#backCard .phone-personal','back-phone-company':'#backCard .phone-company','back-address':'#backCard .address-detail','back-email':'#backCard .email-personal, #backCard .email-company','back-validity':'#backCard .validity-detail',
+   'portrait-wrap':'#frontCard .portrait-wrap',company:'#frontCard .company',logo:'#frontCard .logo:not(.hidden), #frontCard .logo-fallback:not(.hidden)','seal-wrap':'#frontCard .seal-wrap','digital-globe':'#frontCard .digital-globe','front-foot':'#frontCard .front-foot','front-signature':'#frontCard .front-signature','side-name':'#frontCard .side-name','executive-stamp':'#frontCard .executive-stamp',
+   'back-main':'#backCard .back-main','back-head':'#backCard .back-head','back-foot':'#backCard .back-foot','back-emblem':'#backCard .emblem-slot','back-code':'#backCard .card-code','back-sample':'#backCard .back-sample-mark','qr-box':'#backCard .qr-box'
+  };
+  Object.entries(map).forEach(([key,selector])=>{
+   const v=layout[key]||{};document.querySelectorAll(selector).forEach(el=>{
+    el.style.translate=(Number(v.x)||0)+'px '+(Number(v.y)||0)+'px';
+    el.style.scale=String((Number(v.scale)||100)/100);
+    if(v.width!=null)el.style.width=v.width+'%';
+    if(v.height!=null)el.style.height=v.height+'%';
+    if(v.opacity!=null)el.style.opacity=v.opacity/100;
+    if(v.letterSpacing!=null)el.style.letterSpacing=v.letterSpacing+'px';
+    if(v.weight)el.style.fontWeight=v.weight;
+    if(v.color)el.style.color=v.color;
+    if(v.align)el.style.textAlign=v.align;
+    if(v.fontScale!=null){if(!el.dataset.renaiBaseFontSize)el.dataset.renaiBaseFontSize=parseFloat(getComputedStyle(el).fontSize)||14;el.style.fontSize=(Number(el.dataset.renaiBaseFontSize)*v.fontScale/100)+'px'}
+    el.style.display=v.hidden?'none':'';
+   });
+  });
+  await Promise.all([...document.querySelectorAll('#frontCard img,#backCard img')].map(i=>i.decode?i.decode().catch(()=>{}):Promise.resolve()));
+  if(document.fonts?.ready)await document.fonts.ready;
+  if(typeof window.update==='function')window.update();
+ };
+ const getProjectName=()=>($('projectName')?.value||'Proyek Otomatis').trim()||'Proyek Otomatis';
+ const saveNow=async()=>{
+  if(restoring)return;
+  clearTimeout(timer);timer=0;
+  const run=async()=>{
+   status('Menyimpan…');
+   const data=await snapshot();
+   let id=(()=>{try{return localStorage.getItem(ACTIVE)||null}catch(_){return active}})();
+   if(!id)id='p-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
+   const old=id?await get(id):null;
+   const rec={id,name:getProjectName()||(old?.name||'Proyek Otomatis'),data,updated:Date.now()};
+   await put(rec);
+   active=id;try{localStorage.setItem(ACTIVE,id)}catch(_){}
+   dirty=false;lastError='';status('Tersimpan · '+new Date(rec.updated).toLocaleTimeString('id-ID'));
+  };
+  busy=busy.then(run,run);return busy;
+ };
+ const schedule=()=>{
+  if(restoring)return;dirty=true;status('Perubahan belum disimpan…');
+  clearTimeout(timer);timer=setTimeout(()=>saveNow().catch(e=>{lastError=e;status('Gagal Menyimpan');console.error('[RENAI autosave]',e)}),850);
+ };
+ // Replace the old save handler so there is exactly one serialized save path.
+ const saveBtn=$('saveProjectBtn');
+ if(saveBtn){const b=saveBtn.cloneNode(true);saveBtn.replaceWith(b);b.addEventListener('click',async()=>{try{await saveNow();}catch(e){console.error(e);status('Gagal Menyimpan');alert('Gagal menyimpan proyek: '+(e.message||e))}})}
+ document.addEventListener('input',e=>{if(e.target.closest('.editor-page')||e.target.closest('#frontCard,#backCard')||e.target.id==='projectName')schedule()},true);
+ document.addEventListener('change',e=>{if(e.target.closest('.editor-page')||e.target.closest('#frontCard,#backCard'))schedule()},true);
+ document.addEventListener('click',e=>{if(e.target.closest('.editor-page'))setTimeout(schedule,0)},true);
+ document.addEventListener('pointerup',e=>{if(e.target.closest('#signaturePad'))setTimeout(schedule,0)},true);
+
+ // Catch programmatic layout writes from the existing editor module.
+ const originalSet=Storage.prototype.setItem;
+ Storage.prototype.setItem=function(k,v){const r=originalSet.call(this,k,v);if(k===LAYOUT||k===TYPO)schedule();return r};
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('#projectList button');
+  if(!b||b.textContent.trim()!=='BUKA')return;
+  setTimeout(async()=>{try{const id=localStorage.getItem(ACTIVE);if(!id)return;const rec=await get(id);if(rec?.data){restoring=true;active=id;await restore(rec.data);if($('projectName'))$('projectName').value=rec.name||'';dirty=false;status('Proyek dipulihkan · '+(rec.name||'Tanpa nama'));}}catch(err){console.error('[RENAI project switch]',err);status('Gagal Membuka Proyek')}finally{restoring=false}},120);
+ },false);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&dirty)saveNow().catch(e=>{lastError=e;status('Gagal Menyimpan')})});
+ window.addEventListener('pagehide',()=>{if(dirty){try{const p=saveNow();p.catch(()=>{})}catch(_){}}});
+ window.addEventListener('pageshow',()=>{if(!restoring&&dirty)schedule()});
+ window.addEventListener('online',()=>{if(dirty)schedule()});
+ (async()=>{
+  try{
+   if(active){
+    const rec=await get(active);
+    if(rec?.data){restoring=true;await restore(rec.data);if($('projectName'))$('projectName').value=rec.name||'';status('Proyek dipulihkan · '+(rec.name||'Tanpa nama'));}
+    else{active=null;try{localStorage.removeItem(ACTIVE)}catch(_){}}
+   }
+   // Keep the project list synchronized with the restored/active record.
+   const list=$('projectList');
+   if(list){const records=await all();list.dataset.projectCount=String(records.length)}
+  }catch(e){console.error('[RENAI restore]',e);status('Gagal Memulihkan Proyek');}
+  finally{restoring=false;dirty=false;}
+ })();
+})();
+</script>
+\n</body>
 </html>
