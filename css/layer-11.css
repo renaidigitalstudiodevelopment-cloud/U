@@ -1,0 +1,15 @@
+
+@media (pointer:coarse) {
+  #frontCard [contenteditable="true"],
+  #backCard [contenteditable="true"] {
+    -webkit-user-select:none !important;
+    user-select:none !important;
+    -webkit-touch-callout:none !important;
+    touch-action:none !important;
+  }
+  #frontCard [contenteditable="true"]:focus,
+  #backCard [contenteditable="true"]:focus {
+    -webkit-user-select:text !important;
+    user-select:text !important;
+  }
+}

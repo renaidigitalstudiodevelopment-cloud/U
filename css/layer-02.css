@@ -1,0 +1,44 @@
+
+/* Mobile-only readability enhancement. Physical print dimensions remain unchanged. */
+@media screen and (max-width: 600px) {
+  .app { padding: 14px 9px 30px !important; }
+  header { gap: 10px !important; margin-bottom: 18px !important; }
+  .brand { gap: 10px !important; }
+  .brand-mark { width: 42px !important; height: 42px !important; }
+  h1 { font-size: 16px !important; letter-spacing: .12em !important; }
+  .sub { font-size: 9px !important; letter-spacing: .12em !important; }
+  .layout { gap: 16px !important; }
+  .preview-top { margin-bottom: 10px !important; }
+  .preview-top h2, .panel h2 { font-size: 13px !important; }
+  .tabs { gap: 6px !important; }
+  .tabs button { padding: 9px 11px !important; font-size: 11px !important; }
+  .stage { padding: 12px 6px !important; min-height: 0 !important; }
+  .card { width: 100% !important; max-width: none !important; border-radius: 11px !important; }
+  .panel { padding: 16px 13px !important; }
+  label { font-size: 12px !important; line-height: 1.35 !important; }
+  input[type=text], input[type=email], input[type=url], input[type=date], textarea,
+  select, input[type=number] { font-size: 14px !important; min-height: 42px !important; padding: 11px 12px !important; }
+  button { font-size: 12px !important; min-height: 40px; }
+  .upload { font-size: 12px !important; padding: 13px 9px !important; }
+  .hint, .note { font-size: 11px !important; }
+
+  /* Card-face text: enlarge preview only; @media print rules are not affected. */
+  #frontCard .company strong { font-size: 15px !important; }
+  #frontCard .company span { font-size: 8px !important; }
+  #frontCard .company-line { font-size: 6.5px !important; }
+  #frontCard .seal { width: 34px !important; height: 34px !important; font-size: 10px !important; }
+  #frontCard .eyebrow { font-size: 7.5px !important; }
+  #frontCard .person { font-size: 14px !important; line-height: 1.12 !important; }
+  #frontCard .nickname { font-size: 8px !important; }
+  #frontCard .role { font-size: 8px !important; }
+  #frontCard .meta { font-size: 7px !important; gap: 6px !important; }
+  #frontCard .meta b { font-size: 6.5px !important; }
+  #frontCard .signature-label { font-size: 6.5px !important; }
+  #frontCard .front-foot { font-size: 7px !important; }
+  #backCard .back-title { font-size: 12px !important; }
+  #backCard .back-sub { font-size: 7.5px !important; }
+  #backCard .detail label { font-size: 7px !important; }
+  #backCard .detail div { font-size: 8px !important; line-height: 1.3 !important; }
+  #backCard .qr-caption { font-size: 7px !important; }
+  #backCard .legal { font-size: 7px !important; }
+}

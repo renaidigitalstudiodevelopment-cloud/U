@@ -1,0 +1,59 @@
+
+/* V10.8 mobile-first workspace */
+.layout{grid-template-columns:minmax(0,1fr);gap:20px}
+.preview{order:0;min-width:0}
+aside.panel{order:1;min-width:0}
+.editor-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px;position:sticky;top:0;z-index:30;padding:8px;background:rgba(20,22,25,.96);backdrop-filter:blur(14px);border:1px solid #34383d;border-radius:14px}
+.editor-nav-btn{min-width:0;min-height:48px!important;padding:10px 6px!important;border-radius:10px!important;background:#20252b!important;border:1px solid #3c4652!important;color:#d7e3f2!important;font-size:12px!important;letter-spacing:0!important;line-height:1.2}
+.editor-nav-btn.active{background:#147ee8!important;border-color:#2998ff!important;color:white!important}
+.editor-page{display:none}
+.editor-page.active{display:block}
+.page-intro{padding:4px 2px 14px;margin-bottom:16px;border-bottom:1px solid #343b45}
+.page-intro h2{font-size:17px!important;letter-spacing:.08em!important;margin:0 0 5px!important;color:#54aaff!important}
+.page-intro p{font-size:12px;color:#9da9b7;margin:0}
+.editor-page>h2{font-size:15px!important;margin:22px 0 14px!important}
+.editor-page .field{margin:0 0 18px}
+.editor-page label{font-size:14px!important;line-height:1.45!important;margin-bottom:8px!important;color:#c5ced9}
+.editor-page input[type=text],.editor-page input[type=email],.editor-page input[type=url],.editor-page input[type=date],.editor-page input[type=number],.editor-page textarea,.editor-page select{
+ width:100%;min-height:54px!important;padding:14px 15px!important;font-size:16px!important;line-height:1.35;border-radius:12px!important;background:#10151c;border:1px solid #46515e
+}
+.editor-page textarea{min-height:104px!important}
+.editor-page button{min-height:48px!important;padding:12px 16px!important;font-size:13px!important;border-radius:11px!important}
+.editor-page .upload{min-height:76px;display:flex;align-items:center;justify-content:center;font-size:13px!important}
+.editor-page .hint,.editor-page .note{font-size:12px!important;line-height:1.55}
+.editor-page .uploads{gap:10px}
+.editor-page .actions{gap:10px}
+#clearDeviceData{background:#8e2935!important;border-color:#c84b5a!important;color:#fff!important;width:100%}
+#frontCard .person{font-size:clamp(16px,2.65vw,21px)!important;line-height:1.18!important}
+#frontCard .role{font-size:clamp(10px,1.55vw,13px)!important}
+#frontCard .meta{font-size:clamp(8px,1.15vw,10px)!important}
+#frontCard .meta b{font-size:clamp(8px,1.05vw,9px)!important}
+#frontCard .eyebrow{font-size:clamp(8px,1.1vw,10px)!important}
+#frontCard .company strong{font-size:clamp(14px,2.1vw,19px)!important}
+#frontCard .company span{font-size:clamp(8px,1.25vw,10px)!important}
+#frontCard .company-line{font-size:clamp(7px,1vw,8px)!important}
+#backCard .back-title{font-size:clamp(13px,1.9vw,17px)!important}
+#backCard .detail label{font-size:clamp(8px,1.05vw,10px)!important}
+#backCard .detail div{font-size:clamp(9px,1.35vw,12px)!important;line-height:1.35!important}
+#backCard .legal,#backCard .qr-caption{font-size:clamp(8px,1.05vw,10px)!important}
+@media(max-width:600px){
+ .app{padding:12px 10px 28px!important}
+ header{margin-bottom:14px!important}
+ .status{display:none}
+ .panel{padding:15px 12px!important}
+ .stage{padding:10px 4px!important}
+ .card{width:100%!important;border-radius:10px!important}
+ .editor-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:7px}
+ .editor-nav-btn{min-height:50px!important;font-size:13px!important}
+ .editor-page .uploads{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .editor-page .actions button{flex:1 1 100%}
+}
+@media(min-width:900px){
+ .layout{grid-template-columns:minmax(0,1fr) minmax(340px,460px);align-items:start}
+ .preview{grid-column:1;grid-row:1;position:sticky;top:18px}
+ aside.panel{grid-column:2;grid-row:1}
+ .editor-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media print{
+ .editor-nav,.editor-pages{display:none!important}
+}

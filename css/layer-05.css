@@ -1,0 +1,20 @@
+
+:root{--user-accent:#c4a879;--user-accent-rgb:196,168,121;--signature-ink:var(--user-accent)}
+/* One selected accent controls every CSS-based decorative accent on both card faces. */
+#frontCard,#backCard{border-color:rgba(var(--user-accent-rgb),.9)!important}
+#frontCard:after,#backCard:after{border-color:rgba(var(--user-accent-rgb),.48)!important}
+#frontCard:before{background:linear-gradient(125deg,transparent 0 67%,rgba(var(--user-accent-rgb),.12) 67.2%,transparent 67.6%),radial-gradient(ellipse at 8% 100%,rgba(var(--user-accent-rgb),.12),transparent 38%)!important}
+#frontCard .portrait-wrap,#frontCard .portrait-frame,#frontCard .photo-frame{border-color:var(--user-accent)!important;box-shadow:0 0 0 1px rgba(var(--user-accent-rgb),.28),0 0 14px rgba(var(--user-accent-rgb),.18)!important}
+#frontCard .seal,#frontCard .seal-fallback,#frontCard .seal-wrap{border-color:var(--user-accent)!important}
+#frontCard .executive-stamp,#frontCard .card-code,#backCard .card-code,#backCard .qr-box,#backCard .emblem-slot{border-color:var(--user-accent)!important}
+#frontCard .rule,#frontCard .front-meta>span,#frontCard .front-foot,#frontCard .vertical-mark,#backCard .back-head,#backCard .detail,#backCard .back-foot,#backCard .legal{border-color:rgba(var(--user-accent-rgb),.7)!important}
+#frontCard .side-name,#frontCard .company strong,#frontCard .eyebrow,#frontCard .role,#frontCard .meta b,#frontCard .signature-label,#frontCard .executive-stamp,#frontCard .front-foot,#frontCard .card-code,#backCard .back-title,#backCard .detail label,#backCard .qr-caption,#backCard .legal strong,#backCard .card-code{color:var(--user-accent)!important}
+#frontCard .signature-placeholder{border-bottom-color:var(--user-accent)!important;color:var(--user-accent)!important;text-shadow:0 1px 5px rgba(var(--user-accent-rgb),.35)!important}
+#frontCard .signature-img{filter:url(#renaiSignatureTint)!important;opacity:1;background:none!important;mix-blend-mode:normal!important}
+#backCard .back-world-map g{fill:var(--user-accent)!important}
+#backCard .back-world-map g[fill="none"]{stroke:var(--user-accent)!important}
+#signaturePad{border:1px solid var(--user-accent)!important;background-color:#090b0d!important;background-image:linear-gradient(to bottom,transparent calc(100% - 17px),rgba(var(--user-accent-rgb),.85) calc(100% - 17px),rgba(var(--user-accent-rgb),.85) calc(100% - 16px),transparent calc(100% - 16px))!important;box-shadow:inset 0 0 0 1px rgba(var(--user-accent-rgb),.12),0 0 10px rgba(var(--user-accent-rgb),.08)}
+.signature-editor{border-color:rgba(var(--user-accent-rgb),.65)!important}
+.color-presets .gold,.color-presets .blue,.color-presets .green,.color-presets .cyan,.color-presets .purple,.color-presets .red,.color-presets .silver{border-color:var(--user-accent)!important}
+#frontCard [contenteditable="true"]:focus,#backCard [contenteditable="true"]:focus{outline-color:var(--user-accent)!important}
+@media print{#signaturePad{background-image:linear-gradient(to bottom,transparent calc(100% - 17px),rgba(var(--user-accent-rgb),.85) calc(100% - 17px),rgba(var(--user-accent-rgb),.85) calc(100% - 16px),transparent calc(100% - 16px))!important}}

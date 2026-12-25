@@ -1,0 +1,12 @@
+
+#layoutTarget[aria-hidden="true"]{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}
+.renai-object-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}
+.renai-object-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:66px;padding:8px 4px;border:1px solid #45413a;border-radius:11px;background:#202328;color:#e9e3d7;font-size:11px;font-weight:700;line-height:1.15}
+.renai-object-btn>span{font-size:18px;color:#c9b17f}
+.renai-object-btn small{font-size:9px;font-weight:500;color:#a7a7a7}
+.renai-object-btn.active{border:1.5px solid #e4c27e;background:linear-gradient(145deg,#4a3b23,#29241c);box-shadow:0 0 0 2px #d8b76b26,0 0 14px #c4a87928;color:#ffe3a9}
+.renai-object-btn.active>span,.renai-object-btn.active small{color:#f2d79d}
+.renai-selected-status{margin:9px 0 2px;padding:9px 10px;border-left:3px solid #d7b777;border-radius:6px;background:#29251e;color:#f0d9a8;font-size:11px;line-height:1.4}
+.renai-object-selected{outline:2px solid #f0c979!important;outline-offset:3px!important;box-shadow:0 0 0 4px #f0c97930,0 0 15px #f0c97945!important}
+@media(max-width:899px){.renai-object-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.renai-object-btn{min-height:62px;font-size:10px}.renai-object-btn small{font-size:8px}}
+@media(orientation:landscape) and (max-height:600px){.renai-object-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.renai-object-btn{min-height:52px}}

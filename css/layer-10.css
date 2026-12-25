@@ -1,0 +1,278 @@
+
+/*
+  V13 layout contract:
+  - Preview/canvas is a fixed-height workspace region.
+  - Only the active editor page scrolls.
+  - Main navigation stays pinned to the bottom.
+  - CSS orientation queries adapt portrait and landscape automatically.
+*/
+:root {
+  --renai-nav-h: 68px;
+  --renai-preview-h: 42dvh;
+}
+@media (max-width: 899px), (pointer:coarse) and (max-height:600px) and (orientation:landscape) {
+  html, body {
+    width:100% !important;
+    height:100% !important;
+    min-height:0 !important;
+    margin:0 !important;
+    overflow:hidden !important;
+    overscroll-behavior:none;
+  }
+  body {
+    padding:0 !important;
+    min-width:0 !important;
+  }
+  .app {
+    width:100% !important;
+    max-width:none !important;
+    height:100dvh !important;
+    min-height:0 !important;
+    margin:0 !important;
+    padding:0 !important;
+    overflow:hidden !important;
+  }
+  header { display:none !important; }
+  .layout {
+    display:grid !important;
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    height:calc(100dvh - var(--renai-nav-h) - env(safe-area-inset-bottom)) !important;
+    min-height:0 !important;
+    margin:0 !important;
+    padding:0 !important;
+    gap:0 !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:minmax(0,var(--renai-preview-h)) minmax(0,1fr) !important;
+    grid-template-areas:"preview" "editor" !important;
+    overflow:hidden !important;
+    align-items:stretch !important;
+  }
+  .preview {
+    grid-area:preview !important;
+    position:relative !important;
+    inset:auto !important;
+    z-index:1 !important;
+    display:flex !important;
+    flex-direction:column !important;
+    width:100% !important;
+    max-width:none !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    height:100% !important;
+    margin:0 !important;
+    padding:7px 9px 4px !important;
+    overflow:hidden !important;
+    border:0 !important;
+    border-bottom:1px solid rgba(196,168,121,.28) !important;
+    border-radius:0 !important;
+    background:#101214 !important;
+    box-shadow:none !important;
+    backdrop-filter:none !important;
+  }
+  .preview-top {
+    flex:0 0 34px !important;
+    width:100% !important;
+    min-width:0 !important;
+    min-height:34px !important;
+    margin:0 0 4px !important;
+    gap:8px !important;
+  }
+  .preview-top h2 {
+    font-size:10px !important;
+    line-height:1.2 !important;
+    letter-spacing:.13em !important;
+    white-space:nowrap !important;
+  }
+  .preview-top .tabs { flex:0 0 auto !important; gap:5px !important; }
+  .preview-top .tabs button {
+    min-height:30px !important;
+    padding:5px 10px !important;
+    font-size:10px !important;
+  }
+  .stage {
+    flex:1 1 auto !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    width:100% !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    height:auto !important;
+    margin:0 !important;
+    padding:3px !important;
+    overflow:hidden !important;
+    border:0 !important;
+    border-radius:8px !important;
+    background:radial-gradient(ellipse at center,#282b30 0%,#111317 74%) !important;
+  }
+  .stage > .card,
+  .stage > #frontCard,
+  .stage > #backCard {
+    flex:0 0 auto !important;
+    display:block;
+    width:min(100%,62dvh) !important;
+    height:auto !important;
+    max-width:100% !important;
+    max-height:100% !important;
+    aspect-ratio:85.6 / 54 !important;
+    min-width:0 !important;
+    margin:0 auto !important;
+    border-radius:9px !important;
+    box-shadow:0 5px 18px #0009 !important;
+  }
+  #frontCard.card-vertical,
+  #backCard.card-vertical {
+    width:auto !important;
+    height:min(100%,35dvh) !important;
+    max-width:100% !important;
+    max-height:100% !important;
+    aspect-ratio:53.98 / 85.6 !important;
+  }
+  .note {
+    flex:0 0 auto !important;
+    margin:4px 2px 0 !important;
+    font-size:9px !important;
+    line-height:1.3 !important;
+    max-height:2.6em !important;
+    overflow:hidden !important;
+  }
+  aside.panel {
+    grid-area:editor !important;
+    display:flex !important;
+    flex-direction:column !important;
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    height:100% !important;
+    margin:0 !important;
+    padding:9px 11px 10px !important;
+    overflow:hidden !important;
+    border:0 !important;
+    border-radius:0 !important;
+    background:#17191d !important;
+    box-shadow:none !important;
+  }
+  .editor-nav { display:none !important; }
+  .editor-pages {
+    display:block !important;
+    flex:1 1 auto !important;
+    width:100% !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    height:100% !important;
+    overflow-x:hidden !important;
+    overflow-y:auto !important;
+    overscroll-behavior:contain !important;
+    -webkit-overflow-scrolling:touch !important;
+    scrollbar-width:thin;
+    touch-action:pan-y;
+  }
+  .editor-page { min-width:0 !important; }
+  .editor-page.active {
+    display:block !important;
+    min-width:0 !important;
+    padding:0 0 22px !important;
+  }
+  .editor-page .page-intro { margin-bottom:12px !important; }
+  .editor-page .field { margin-bottom:12px !important; }
+  .editor-page label { font-size:12px !important; line-height:1.35 !important; }
+  .editor-page input[type=text],
+  .editor-page input[type=email],
+  .editor-page input[type=url],
+  .editor-page input[type=date],
+  .editor-page input[type=number],
+  .editor-page textarea,
+  .editor-page select {
+    width:100% !important;
+    max-width:100% !important;
+    min-height:44px !important;
+    font-size:14px !important;
+  }
+  .editor-page input[type=range] {
+    width:100% !important;
+    min-height:38px !important;
+    touch-action:pan-x !important;
+    accent-color:#c4a879;
+  }
+  .editor-page button { min-height:42px !important; }
+  .editor-page .uploads { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .renai-bottom-nav {
+    position:fixed !important;
+    left:0 !important;
+    right:0 !important;
+    bottom:0 !important;
+    z-index:9999 !important;
+    display:grid !important;
+    width:100% !important;
+    height:calc(var(--renai-nav-h) + env(safe-area-inset-bottom)) !important;
+    grid-template-columns:repeat(6,minmax(0,1fr)) !important;
+    gap:2px !important;
+    margin:0 !important;
+    padding:5px 4px calc(5px + env(safe-area-inset-bottom)) !important;
+    box-sizing:border-box !important;
+    background:rgba(14,16,19,.98) !important;
+    border-top:1px solid rgba(196,168,121,.34) !important;
+  }
+  .renai-bottom-nav button {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:center !important;
+    justify-content:center !important;
+    min-width:0 !important;
+    min-height:0 !important;
+    height:100% !important;
+    padding:3px 1px !important;
+    border:0 !important;
+    border-radius:9px !important;
+    background:transparent !important;
+    color:#aaa !important;
+    font-size:9px !important;
+    line-height:1.15 !important;
+    letter-spacing:0 !important;
+  }
+  .renai-bottom-nav button .nav-icon { font-size:18px !important; line-height:1.05 !important; }
+  .renai-bottom-nav button.active {
+    color:#ead3a7 !important;
+    background:rgba(196,168,121,.16) !important;
+  }
+  .renai-bottom-nav button.active .nav-label { font-weight:800 !important; }
+  .renai-drag-hint { font-size:11px !important; line-height:1.45 !important; }
+  #layoutTarget { min-height:44px !important; }
+}
+/* Portrait phone: generous card canvas above a vertically scrollable control sheet. */
+@media (max-width:899px) and (orientation:portrait) {
+  :root { --renai-nav-h:68px; --renai-preview-h:42dvh; }
+  .stage > .card:not(.card-vertical) {
+    width:min(100%,62dvh) !important;
+    height:auto !important;
+  }
+  #frontCard.card-vertical, #backCard.card-vertical {
+    height:min(100%,35dvh) !important;
+  }
+}
+/* Landscape phone: give the canvas more width; the editor sheet remains independently scrollable. */
+@media (orientation:landscape) and (max-height:600px) {
+  :root { --renai-nav-h:48px; --renai-preview-h:59dvh; }
+  .preview { padding:4px 8px 2px !important; }
+  .preview-top { flex-basis:29px !important; min-height:29px !important; margin-bottom:2px !important; }
+  .preview-top .tabs button { min-height:25px !important; padding:3px 9px !important; }
+  .stage > .card:not(.card-vertical) {
+    width:min(100%,76dvh) !important;
+    height:auto !important;
+  }
+  #frontCard.card-vertical, #backCard.card-vertical {
+    height:min(100%,49dvh) !important;
+  }
+  .note { display:none !important; }
+  .renai-bottom-nav button .nav-icon { font-size:15px !important; }
+  .renai-bottom-nav button .nav-label { font-size:8px !important; }
+}
+/* Avoid horizontal overflow from wide legacy controls. */
+@media (max-width:899px), (pointer:coarse) and (max-height:600px) and (orientation:landscape) {
+  .app *, .layout *, aside.panel *, .preview * { min-width:0; }
+  .editor-page .field > * { max-width:100%; }
+  .editor-page .actions button { flex:1 1 auto; }
+}

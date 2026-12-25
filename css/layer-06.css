@@ -1,0 +1,5 @@
+
+.danger{background:#8f2832!important;border:1px solid #d45a65!important;color:#fff!important}
+.privacy-actions{margin-top:18px}
+.privacy-note{border-left:2px solid #b94a55;padding-left:10px}
+#frontCard .company strong:empty,#frontCard .company span:empty,#frontCard .company-line:empty,#frontCard .side-name:empty,#frontCard .front-foot span:empty,#frontCard .sample-mark:empty,#backCard .back-sub:empty,#backCard .legal span:empty{display:none}
